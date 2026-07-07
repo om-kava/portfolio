@@ -3153,6 +3153,32 @@
             transform: translateY(2px);
         }
 
+        /* Scroll progress indicator bar along top page boundary */
+        .scroll-progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent) 0%, var(--accent-warm) 100%);
+            width: 0%;
+            z-index: 9999; /* Stay above navigation bar (800) and loaders */
+            transition: width 0.08s ease-out;
+            box-shadow: 0 0 10px rgba(255, 56, 100, 0.4);
+        }
+
+        /* Typewriter blinking cursor styling */
+        .typewriter-cursor {
+            color: var(--accent);
+            animation: typeCursorBlink 0.75s step-end infinite;
+            margin-left: 2px;
+            font-weight: 300;
+        }
+
+        @keyframes typeCursorBlink {
+            from, to { color: transparent }
+            50% { color: var(--accent) }
+        }
+
         /* ==========================================================================
            2.21 MEDIA QUERIES & RESPONSIVENESS
            ========================================================================== */
@@ -3408,6 +3434,9 @@
 
 <body>
 
+    <!-- Dynamic Scroll Progress Bar -->
+    <div id="scroll-progress" class="scroll-progress-bar" aria-hidden="true"></div>
+
     <!-- ===================================================================
          HTML BODY CONTENT SECTION INDEX
          -------------------------------------------------------------------
@@ -3617,7 +3646,7 @@
                         OM KAVA
                     </h1>
                     <div class="hero-subtitle reveal d2">
-                        Python Developer &amp; Software Developer Student
+                        Om Kava — <span id="typewriter">Python Developer</span><span class="typewriter-cursor">|</span>
                     </div>
 
                     <!-- Quick Contact Pills -->
@@ -4749,6 +4778,15 @@
             if (backdrop) {
                 backdrop.className = 'global-backdrop' + (cur ? ' backdrop-' + cur : ' backdrop-hero');
             }
+
+            /* Update top scroll progress bar width percentage */
+            const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+            const $progressBar = document.getElementById('scroll-progress');
+            if ($progressBar) {
+                $progressBar.style.width = scrolled + '%';
+            }
         }, { passive: true });
 
         /* ==========================================================================
@@ -4848,7 +4886,57 @@
             } else {
                 updateThemeIcons(false);
             }
+
+            /* Initialize dynamic typewriter subtitle loop */
+            initTypewriter();
         });
+
+        /* ==========================================================================
+           4.12 HERO TYPEWRITER ANIMATION LOOP
+           ========================================================================== */
+
+        function initTypewriter() {
+            const $typewriter = document.getElementById('typewriter');
+            if (!$typewriter) return;
+
+            const roles = [
+                "Python Developer",
+                "Backend Engineer",
+                "MCA Student",
+                "AI & Software Student"
+            ];
+            let roleIdx = 0;
+            let charIdx = 0;
+            let isDeleting = false;
+            let typingSpeed = 100;
+
+            function type() {
+                const currentRole = roles[roleIdx];
+                if (isDeleting) {
+                    $typewriter.textContent = currentRole.substring(0, charIdx - 1);
+                    charIdx--;
+                    typingSpeed = 50;
+                } else {
+                    $typewriter.textContent = currentRole.substring(0, charIdx + 1);
+                    charIdx++;
+                    typingSpeed = 100;
+                }
+
+                if (!isDeleting && charIdx === currentRole.length) {
+                    isDeleting = true;
+                    typingSpeed = 2000; /* Stay visual for a few seconds */
+                } else if (isDeleting && charIdx === 0) {
+                    isDeleting = false;
+                    roleIdx = (roleIdx + 1) % roles.length;
+                    typingSpeed = 500; /* Easing pause before rewriting starts */
+                }
+
+                setTimeout(type, typingSpeed);
+            }
+
+            /* Start loop delay */
+            setTimeout(type, 800);
+        }
     </script>
 
 </body>
