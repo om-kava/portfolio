@@ -13,6 +13,16 @@
         href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap"
         rel="stylesheet" />
 
+    <!-- EmailJS SDK Integration -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function() {
+            emailjs.init({
+                publicKey: "AdWggxUGNpr0EACWH",
+            });
+        })();
+    </script>
+
     <style>
         /* ==========================================================================
            CSS STYLES SECTION INDEX
@@ -4433,21 +4443,44 @@
             e.preventDefault();
 
             const btn = document.getElementById('f-submit');
+            const originalHTML = btn.innerHTML;
 
-            /* Display success message inside primary action button container */
-            btn.innerHTML = '✓ Message sent!';
-            btn.style.background = '#22c55e';
-            btn.style.color = '#fff';
+            /* Change button state to sending loading indicator */
+            btn.innerHTML = 'Sending...';
             btn.disabled = true;
 
-            /* Reset button state to standard form metrics after a short timeout */
-            setTimeout(() => {
-                btn.innerHTML = 'Send message <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2 7.5h11M7.5 2l5.5 5.5-5.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-                btn.style.background = '';
-                btn.style.color = '';
-                btn.disabled = false;
-                this.reset();
-            }, 3000);
+            /* Send the form contents using the configured EmailJS template */
+            emailjs.sendForm('service_5b5fdnc', 'template_prxt5qk', this)
+                .then(() => {
+                    /* Display success message inside primary action button container */
+                    btn.innerHTML = '✓ Message sent!';
+                    btn.style.background = '#22c55e';
+                    btn.style.color = '#fff';
+
+                    /* Reset button state and clear inputs after a short timeout */
+                    setTimeout(() => {
+                        btn.innerHTML = originalHTML;
+                        btn.style.background = '';
+                        btn.style.color = '';
+                        btn.disabled = false;
+                        this.reset();
+                    }, 3000);
+                }, (error) => {
+                    console.error('EmailJS Form Submission Error:', error);
+                    
+                    /* Display failure warning message inside submit button */
+                    btn.innerHTML = '✗ Send failed!';
+                    btn.style.background = '#ff3864';
+                    btn.style.color = '#fff';
+
+                    /* Re-enable input edits and reset button status */
+                    setTimeout(() => {
+                        btn.innerHTML = originalHTML;
+                        btn.style.background = '';
+                        btn.style.color = '';
+                        btn.disabled = false;
+                    }, 3000);
+                });
         });
     </script>
 
