@@ -2980,6 +2980,13 @@
                 min-height: auto !important;
             }
 
+            /* Disable heavy GPU visual blurs to eliminate scroll stutter and lagging */
+            .about-card, .edu-card, .exp-card, .skill-cat-card, .cert-card, .contact-form-wrap, .c-info-card, .mobile-nav {
+                backdrop-filter: none !important;
+                -webkit-backdrop-filter: none !important;
+                background: rgba(19, 19, 23, 0.98) !important;
+            }
+
             .hero-grid,
             .about-grid,
             .services-header,
@@ -3128,6 +3135,12 @@
                 height: 290px !important;
             }
 
+            /* Hide absolute floating pills around profile picture to prevent collision/overflow */
+            .hft-1,
+            .hft-2 {
+                display: none !important;
+            }
+
             .hero-stats {
                 justify-content: center !important;
                 width: 100% !important;
@@ -3143,8 +3156,21 @@
                 padding: 24px !important;
             }
 
+            /* Stack education card header elements vertically to prevent overlap */
+            .edu-card-header {
+                flex-direction: column !important;
+                align-items: flex-start !important;
+                gap: 8px !important;
+            }
+
             .exp-card {
                 padding: 24px 20px !important;
+            }
+
+            /* Collapse skills grid inside cards to 1 column for improved mobile display spacing */
+            .skills-grid {
+                grid-template-columns: 1fr !important;
+                gap: 16px !important;
             }
 
             .skill-cat-card {
@@ -3153,6 +3179,12 @@
 
             .cert-card {
                 padding: 20px !important;
+            }
+
+            /* Reduce padding in project cards info block */
+            .project-info,
+            .project-card.large .project-info {
+                padding: 24px 20px !important;
             }
 
             .contact-form-wrap {
@@ -4374,6 +4406,8 @@
 
         /* General mouse movement coordinates updater */
         document.addEventListener('mousemove', e => {
+            if (window.innerWidth <= 980) return; /* Disable calculations on mobile/tablet to boost performance */
+            
             mx = e.clientX;
             my = e.clientY;
 
@@ -4394,6 +4428,13 @@
 
         /* Smooth glow pointer animation tracking loop with damped easing metrics */
         function updateGlow() {
+            if (window.innerWidth <= 980) {
+                /* Hide glow and stop tracking on mobile/tablet to boost frames */
+                if ($glow) $glow.style.display = 'none';
+                return;
+            }
+            if ($glow) $glow.style.display = '';
+
             gx += (mx - gx) * 0.08;
             gy += (my - gy) * 0.08;
 
@@ -4410,22 +4451,23 @@
            ========================================================================== */
 
         /* Select cards to apply dynamic 3D tilting hover calculations */
-        document.querySelectorAll('.project-card,.cert-card,.edu-card,.exp-card,.skill-cat-card,.contact-form-wrap,.c-info-card,.about-card').forEach(card => {
+        if (window.innerWidth > 980) {
+            document.querySelectorAll('.project-card,.cert-card,.edu-card,.exp-card,.skill-cat-card,.contact-form-wrap,.c-info-card,.about-card').forEach(card => {
+                /* Calculate relative mouse angles when hover occurs */
+                card.addEventListener('mousemove', e => {
+                    const r = card.getBoundingClientRect();
+                    const x = (e.clientX - r.left) / r.width - 0.5;
+                    const y = (e.clientY - r.top) / r.height - 0.5;
 
-            /* Calculate relative mouse angles when hover occurs */
-            card.addEventListener('mousemove', e => {
-                const r = card.getBoundingClientRect();
-                const x = (e.clientX - r.left) / r.width - 0.5;
-                const y = (e.clientY - r.top) / r.height - 0.5;
+                    /* Transform properties to shift tilt rotate ranges organically */
+                    card.style.transform = `translateY(-8px) rotateY(${x * 5}deg) rotateX(${-y * 3}deg) scale(1.01)`;
+                });
 
-                /* Transform properties to shift tilt rotate ranges organically */
-                card.style.transform = `translateY(-8px) rotateY(${x * 5}deg) rotateX(${-y * 3}deg) scale(1.01)`;
+                /* Clear transformations when pointer leaves elements boundary */
+                card.style.transition = 'transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease';
+                card.addEventListener('mouseleave', () => { card.style.transform = ''; });
             });
-
-            /* Clear transformations when pointer leaves elements boundary */
-            card.style.transition = 'transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease';
-            card.addEventListener('mouseleave', () => { card.style.transform = ''; });
-        });
+        }
 
         /* ==========================================================================
            4.9 ACTIVE SECTION NAVIGATION & BACKDROP SWITCHER
