@@ -399,6 +399,26 @@
             box-shadow: 0 6px 24px rgba(255, 56, 100, 0.3);
         }
 
+        /* Outline resume download button in desktop header */
+        .nav-download-btn {
+            font-size: 0.8rem;
+            font-weight: 700;
+            background: transparent;
+            color: var(--ink);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            padding: 10px 24px;
+            text-decoration: none;
+            transition: all 0.3s var(--ease);
+            cursor: pointer;
+        }
+
+        .nav-download-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            box-shadow: 0 0 12px rgba(255, 56, 100, 0.15);
+        }
+
         /* Mobile nav menu toggle burger button wrapper */
         .nav-toggle {
             display: none;
@@ -3030,6 +3050,10 @@
                 /* Hide sticky desktop horizontal links */
             }
 
+            .nav-download-btn {
+                display: none !important;
+            }
+
             .nav-toggle {
                 display: flex;
                 /* Show hamburger burger toggle button */
@@ -3291,6 +3315,7 @@
         <a href="#projects" onclick="closeMobNav()">Projects</a>
         <a href="#certifications" onclick="closeMobNav()">Certifications</a>
         <a href="#contact" onclick="closeMobNav()">Contact</a>
+        <a href="resume.pdf" download="Om_Kava_Resume.pdf" class="mob-resume-btn" onclick="closeMobNav()" style="font-size: 1.5rem; color: var(--accent); border: 1px solid var(--accent); padding: 8px 24px; border-radius: 100px; margin-top: 12px; font-weight: 700; text-decoration: none;">Download CV</a>
     </div>
     <!-- END: Mobile Menu Overlay -->
 
@@ -3317,6 +3342,7 @@
 
                 <!-- Navbar Right-side Call To Action & Mobile Hamburger burger button -->
                 <div style="display:flex;align-items:center;gap:14px;">
+                    <a href="resume.pdf" download="Om_Kava_Resume.pdf" class="nav-download-btn" id="nav-resume">Download CV</a>
                     <a href="#contact" class="nav-cta" id="nav-hire">Contact me</a>
                     <button class="nav-toggle" id="nav-toggle" aria-label="Open navigation">
                         <span></span><span></span><span></span>
@@ -3415,6 +3441,10 @@
                                 <path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.5"
                                     stroke-linecap="round" stroke-linejoin="round" />
                             </svg>
+                        </a>
+                        <a href="resume.pdf" download="Om_Kava_Resume.pdf" class="btn-secondary" id="hero-cta-resume">
+                            Download CV
+                            <span class="btn-arrow" style="transform: rotate(90deg); display: inline-block;">↗</span>
                         </a>
                         <a href="#contact" class="btn-secondary" id="hero-cta-contact">
                             Get in touch
