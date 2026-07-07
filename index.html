@@ -419,7 +419,7 @@
             inset: 0;
             z-index: 799;
             /* Sits right below the top sticky nav wrapper */
-            background: rgba(245, 244, 240, 0.97);
+            background: rgba(12, 12, 14, 0.97);
             backdrop-filter: blur(20px);
             display: flex;
             flex-direction: column;
@@ -2940,6 +2940,15 @@
 
         /* Tablet Portrait & Small Desktop viewport override adjustments */
         @media (max-width: 980px) {
+            section {
+                padding: 80px 0 !important;
+            }
+
+            #hero {
+                padding-top: 120px !important;
+                padding-bottom: 60px !important;
+                min-height: auto !important;
+            }
 
             .hero-grid,
             .about-grid,
@@ -2948,6 +2957,7 @@
             .contact-grid {
                 grid-template-columns: 1fr;
                 /* Collapse grids to a single-column layout stack */
+                gap: 48px;
             }
 
             .hero-desc {
@@ -2985,6 +2995,8 @@
 
             .project-card.large .project-thumb {
                 min-height: 220px;
+                border-right: none !important;
+                border-bottom: 1px solid var(--border) !important;
             }
 
             .edu-grid {
@@ -3018,6 +3030,17 @@
                 display: none;
                 /* Remove absolute floating tags to clear clutter */
             }
+
+            /* Responsive Footer columns for tablet */
+            .footer-top {
+                grid-template-columns: 1fr;
+                gap: 48px;
+                padding-bottom: 40px;
+            }
+
+            .f-brand-col {
+                max-width: 100%;
+            }
         }
 
         /* Mobile phones viewport override adjustments */
@@ -3029,14 +3052,100 @@
             .work-header {
                 flex-direction: column;
                 align-items: flex-start;
+                gap: 12px;
+                margin-bottom: 36px;
             }
 
+            /* Center Hero Section items for neat layout */
             #hero {
-                padding-top: 80px;
+                text-align: center !important;
+            }
+
+            .hero-badge {
+                margin-left: auto !important;
+                margin-right: auto !important;
+            }
+
+            .hero-subtitle {
+                margin-bottom: 18px;
+            }
+
+            .hero-desc {
+                margin-left: auto !important;
+                margin-right: auto !important;
+            }
+
+            .hero-contact-row {
+                justify-content: center !important;
+            }
+
+            .hero-actions {
+                justify-content: center !important;
+            }
+
+            .hero-right {
+                align-items: center !important;
+                width: 100% !important;
+            }
+
+            .hero-photo-wrap {
+                margin: 0 auto !important;
+                width: 240px !important;
+                height: 290px !important;
             }
 
             .hero-stats {
-                gap: 20px;
+                justify-content: center !important;
+                width: 100% !important;
+                gap: 24px;
+            }
+
+            /* Responsive Card Paddings to fit mobile viewports */
+            .about-card {
+                padding: 24px !important;
+            }
+
+            .edu-card {
+                padding: 24px !important;
+            }
+
+            .exp-card {
+                padding: 24px 20px !important;
+            }
+
+            .skill-cat-card {
+                padding: 24px !important;
+            }
+
+            .cert-card {
+                padding: 20px !important;
+            }
+
+            .contact-form-wrap {
+                padding: 28px 20px !important;
+            }
+
+            .c-info-card {
+                padding: 16px 20px !important;
+                gap: 16px;
+            }
+
+            /* Break long emails to prevent overflow */
+            .c-email {
+                word-break: break-all !important;
+                font-size: 1.15rem !important;
+            }
+
+            /* Responsive Footer columns for mobile */
+            .f-links-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .footer-bottom {
+                flex-direction: column !important;
+                text-align: center !important;
+                gap: 12px !important;
             }
         }
     </style>
