@@ -1,0 +1,4347 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Om Kava — AI &amp; Software Developer</title>
+    <meta name="description"
+        content="Personal portfolio of Om Kava — Aspiring AI and software development student with foundational knowledge in Python, web development, and basic machine learning workflows." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap"
+        rel="stylesheet" />
+
+    <style>
+        /* ==========================================================================
+           CSS STYLES SECTION INDEX
+           --------------------------------------------------------------------------
+           2.1  RESET, CSS VARIABLES & BASE STYLES
+           2.2  LOADER SYSTEM
+           2.3  SCROLLBAR STYLES
+           2.4  SHARED UTILITIES & REVEAL ANIMATIONS
+           2.5  DESKTOP NAVIGATION BAR
+           2.6  MOBILE NAVIGATION MENU OVERLAY
+           2.7  HERO SECTION
+           2.8  INFINITE MARQUEE STRIP
+           2.9  SECTION HEADINGS & EYEBROWS (COMMON LAYOUT CHROME)
+           2.10 ABOUT ME SECTION
+           2.11 EDUCATION SECTION
+           2.12 WORK EXPERIENCE SECTION
+           2.13 TECHNICAL SKILLS SECTION
+           2.14 SELECTED PROJECTS SECTION
+           2.15 CERTIFICATIONS SECTION
+           2.16 CONTACT FORM & INFORMATION CARDS
+           2.17 CONTACT INFO CARDS (SUB-ELEMENTS)
+           2.18 FOOTER
+           2.19 BACK TO TOP BUTTON
+           2.20 FLOATING GLASS BACKGROUND & AURA GLOW EFFECTS
+           2.21 MEDIA QUERIES & RESPONSIVENESS
+           ========================================================================== */
+
+        /* ==========================================================================
+           2.1 RESET, CSS VARIABLES & BASE STYLES
+           ========================================================================== */
+
+        /* --- 2.1.1 Box Reset --- */
+        /* Resets default margins, paddings, and enforces border-box sizing across all elements */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* --- 2.1.2 CSS Variables & Design Tokens --- */
+        /* Central design token storage for colors, borders, border-radii, and animations */
+        :root {
+            /* Palette colors */
+            --bg: #0c0c0e;
+            /* Main dark background */
+            --bg-alt: #131317;
+            /* Alternative section/container background */
+            --surface: #18181e;
+            /* Card/module surface color */
+            --ink: #f5f4f0;
+            /* Default text color (high contrast) */
+            --ink-mid: #c5c4cb;
+            /* Mid-tone description/label text */
+            --ink-muted: #7b7a85;
+            /* Muted captions, inactive states, placeholder text */
+            --accent: #ff3864;
+            /* Brand accent (pink-red highlight) */
+            --accent-warm: #ffaa40;
+            /* Secondary accent (orange highlight) */
+            --border: rgba(255, 255, 255, 0.08);
+            /* Universal transparent light border */
+
+            /* Border Radii */
+            --radius-sm: 6px;
+            --radius-md: 14px;
+            --radius-lg: 24px;
+            --radius-xl: 40px;
+
+            /* Animation Easings & Transitions */
+            --ease: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+            --transition: 0.7s var(--ease);
+        }
+
+        /* --- 2.1.3 Base HTML & Body Settings --- */
+        html {
+            scroll-behavior: smooth;
+            /* Enable native smooth scrolling */
+            overflow-x: hidden;
+            /* Prevent horizontal overflow scrolling */
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            /* Set primary clean typography */
+            background: var(--bg);
+            color: var(--ink);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ==========================================================================
+           2.2 LOADER SYSTEM
+           ========================================================================== */
+
+        /* Fullscreen landing loading mask */
+        #loader {
+            position: fixed;
+            inset: 0;
+            z-index: 9000;
+            /* Stay above all other elements */
+            background: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 20px;
+            transform: translateY(0);
+            transition: transform 0.85s cubic-bezier(0.85, 0, 0.15, 1), opacity 0.8s, visibility 0.8s;
+        }
+
+        /* Slide curtain upwards when content is loaded */
+        #loader.hidden {
+            transform: translateY(-100%);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* Loader Title/Name */
+        .loader-name {
+            font-size: clamp(2rem, 6vw, 5rem);
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: -0.04em;
+            transition: transform 0.6s var(--ease), opacity 0.6s;
+        }
+
+        /* Exit animation for name */
+        .loader-name.out {
+            transform: translateY(-24px);
+            opacity: 0;
+        }
+
+        /* Loader progress horizontal line background track */
+        .loader-line {
+            width: 0;
+            height: 1.5px;
+            background: var(--accent);
+            transition: width 1.5s var(--ease), opacity 0.5s;
+            max-width: 240px;
+        }
+
+        /* Active loading animation width fill */
+        #loader.active .loader-line {
+            width: 240px;
+        }
+
+        /* Progress percentage text display */
+        .loader-counter {
+            font-size: 0.72rem;
+            color: rgba(255, 255, 255, 0.35);
+            letter-spacing: 0.18em;
+            font-weight: 600;
+            font-family: 'Outfit', sans-serif;
+            transition: transform 0.6s var(--ease), opacity 0.6s;
+        }
+
+        /* Exit animation for counter percentage text */
+        .loader-counter.out {
+            transform: translateY(-16px);
+            opacity: 0;
+        }
+
+        /* ==========================================================================
+           2.3 SCROLLBAR STYLES
+           ========================================================================== */
+
+        /* Custom scrollbar track thickness */
+        ::-webkit-scrollbar {
+            width: 3px;
+        }
+
+        /* Background track color */
+        ::-webkit-scrollbar-track {
+            background: var(--bg-alt);
+        }
+
+        /* Scrollbar draggable thumb visual style */
+        ::-webkit-scrollbar-thumb {
+            background: var(--ink);
+            border-radius: 2px;
+        }
+
+        /* ==========================================================================
+           2.4 SHARED UTILITIES & REVEAL ANIMATIONS
+           ========================================================================== */
+
+        /* Main page content container */
+        .container {
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* Base class for element entrance fade-and-translate animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(52px);
+            transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+        }
+
+        /* Visible state triggered via JS IntersectionObserver */
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Left-to-right fade-in slide class */
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-52px);
+            transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+        }
+
+        .reveal-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Zoom scale fade-in class */
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.93);
+            transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+        }
+
+        .reveal-scale.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Timing delay variables for staggered child entrances */
+        .d1 {
+            transition-delay: 0.08s;
+        }
+
+        .d2 {
+            transition-delay: 0.18s;
+        }
+
+        .d3 {
+            transition-delay: 0.30s;
+        }
+
+        .d4 {
+            transition-delay: 0.44s;
+        }
+
+        .d5 {
+            transition-delay: 0.60s;
+        }
+
+        /* ==========================================================================
+           2.5 DESKTOP NAVIGATION BAR
+           ========================================================================== */
+
+        /* Main navigation container, absolute top header */
+        #nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 800;
+            /* Sits below loader, but above regular page elements */
+            padding: 24px 0;
+            transition: all 0.45s var(--ease);
+        }
+
+        /* Scrolled state: turns navigation into a floating capsule/pill */
+        #nav.scrolled {
+            background: transparent;
+            box-shadow: none;
+            padding: 16px 0;
+        }
+
+        /* Horizontal flex layout containing logo, links, and CTA */
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.45s var(--ease);
+            border: 1px solid transparent;
+            padding: 0;
+            width: 100%;
+        }
+
+        /* Nav container styles when scrolled down the page */
+        #nav.scrolled .nav-inner {
+            background: rgba(12, 12, 14, 0.75);
+            backdrop-filter: blur(20px) saturate(1.4);
+            -webkit-backdrop-filter: blur(20px) saturate(1.4);
+            border-color: var(--border);
+            border-radius: 100px;
+            padding: 12px 28px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        /* Left-side branding text logo */
+        .nav-logo {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--ink);
+            text-decoration: none;
+            letter-spacing: -0.03em;
+        }
+
+        /* Contrast highlight dot in logo */
+        .nav-logo span {
+            color: var(--accent);
+        }
+
+        /* Mid-navigation links menu wrapper */
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            list-style: none;
+        }
+
+        /* Link list item text styles */
+        .nav-links a {
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--ink-muted);
+            text-decoration: none;
+            letter-spacing: 0.01em;
+            transition: color 0.25s;
+            position: relative;
+        }
+
+        /* Dynamic sliding hover underline effect */
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 0;
+            height: 1.5px;
+            background: var(--accent);
+            transition: width 0.3s var(--ease);
+        }
+
+        .nav-links a:hover {
+            color: var(--ink);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Right-side primary CTA button ('Hire me') */
+        .nav-cta {
+            font-size: 0.8rem;
+            font-weight: 700;
+            background: #fff;
+            color: #0c0c0e;
+            border: none;
+            border-radius: 100px;
+            padding: 10px 24px;
+            text-decoration: none;
+            transition: background 0.3s, color 0.3s, transform 0.2s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-cta:hover {
+            background: var(--accent);
+            color: #fff;
+            transform: scale(1.05);
+            box-shadow: 0 6px 24px rgba(255, 56, 100, 0.3);
+        }
+
+        /* Mobile nav menu toggle burger button wrapper */
+        .nav-toggle {
+            display: none;
+            /* Hidden on desktop, shown via media queries */
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            padding: 4px;
+        }
+
+        /* Individual horizontal lines of the hamburger menu */
+        .nav-toggle span {
+            width: 22px;
+            height: 2px;
+            background: var(--ink);
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+
+        /* ==========================================================================
+           2.6 MOBILE NAVIGATION MENU OVERLAY
+           ========================================================================== */
+
+        /* Full screen overlay menu for mobile viewports */
+        .mobile-nav {
+            position: fixed;
+            inset: 0;
+            z-index: 799;
+            /* Sits right below the top sticky nav wrapper */
+            background: rgba(245, 244, 240, 0.97);
+            backdrop-filter: blur(20px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 28px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s;
+        }
+
+        /* Open/Active overlay menu class toggled by JS */
+        .mobile-nav.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        /* Menu navigation links inside mobile overlay */
+        .mobile-nav a {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--ink);
+            text-decoration: none;
+            letter-spacing: -0.05em;
+            transition: color 0.25s;
+        }
+
+        .mobile-nav a:hover {
+            color: var(--accent);
+        }
+
+        /* Top-right close overlay button (X icon) */
+        .mobile-close {
+            position: absolute;
+            top: 24px;
+            right: 28px;
+            background: none;
+            border: none;
+            font-size: 1.6rem;
+            color: var(--ink);
+            line-height: 1;
+        }
+
+        /* ==========================================================================
+           2.7 HERO SECTION
+           ========================================================================== */
+
+        /* Main intro block at top of page, full viewport height */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 100px;
+            padding-bottom: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Large translucent text running in the background behind the hero */
+        .hero-bg-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: clamp(90px, 17vw, 210px);
+            font-weight: 900;
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(15, 14, 13, 0.045);
+            letter-spacing: -0.06em;
+            white-space: nowrap;
+            pointer-events: none;
+            user-select: none;
+            z-index: 0;
+        }
+
+        /* 2-column grid layout dividing left introduction and right photo/stats */
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 64px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Capsule badge showing location */
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            padding: 6px 14px 6px 8px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--ink-mid);
+            margin-bottom: 24px;
+            box-shadow: 0 2px 16px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Pulsing green status dot inside location badge */
+        .badge-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
+            animation: pulse-dot 2.4s infinite;
+        }
+
+        /* Pulsing animation loop for the badge status dot */
+        @keyframes pulse-dot {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
+            }
+
+            50% {
+                box-shadow: 0 0 0 7px rgba(34, 197, 94, 0.07);
+            }
+        }
+
+        /* Big bold hero title (Developer Name) */
+        .hero-title {
+            font-size: clamp(3rem, 6.5vw, 5.5rem);
+            font-weight: 900;
+            line-height: 0.98;
+            letter-spacing: -0.045em;
+            color: var(--ink);
+            margin-bottom: 12px;
+        }
+
+        /* Italicized serif subheading describing role */
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2.2vw, 1.6rem);
+            font-weight: 700;
+            color: var(--accent);
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            margin-bottom: 24px;
+        }
+
+        /* Paragraph describing background/objectives */
+        .hero-desc {
+            font-size: 1rem;
+            color: var(--ink-muted);
+            line-height: 1.78;
+            max-width: 480px;
+            margin-bottom: 28px;
+            font-weight: 400;
+        }
+
+        /* Container grouping social buttons and contact pills */
+        .hero-contact-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 36px;
+        }
+
+        /* Pill link buttons for email/phone contact information */
+        .hero-contact-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border);
+            padding: 10px 18px;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--ink-mid);
+            text-decoration: none;
+            transition: all 0.3s var(--ease);
+        }
+
+        .hero-contact-pill svg {
+            color: var(--accent);
+            transition: transform 0.3s;
+        }
+
+        .hero-contact-pill:hover {
+            border-color: var(--accent);
+            color: var(--ink);
+            background: rgba(255, 56, 100, 0.04);
+            transform: translateY(-2px);
+        }
+
+        .hero-contact-pill:hover svg {
+            transform: scale(1.1);
+        }
+
+        /* Circular layout buttons for social platforms (GitHub, LinkedIn) */
+        .hero-social-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border);
+            color: var(--ink-mid);
+            text-decoration: none;
+            transition: all 0.3s var(--ease);
+        }
+
+        .hero-social-btn svg {
+            width: 16px;
+            height: 16px;
+            transition: transform 0.3s;
+        }
+
+        .hero-social-btn:hover {
+            border-color: var(--accent);
+            color: #fff;
+            background: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 56, 100, 0.25);
+        }
+
+        .hero-social-btn:hover svg {
+            transform: scale(1.15) rotate(-8deg);
+        }
+
+        /* CTA action row containing Primary & Secondary buttons */
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        /* Main call to action button ('View my work') */
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #fff;
+            color: #0c0c0e;
+            padding: 14px 28px;
+            border-radius: 100px;
+            font-size: 0.875rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background 0.3s, color 0.3s, transform 0.2s, box-shadow 0.3s;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent);
+            color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 36px rgba(255, 56, 100, 0.28);
+        }
+
+        /* Secondary link style call to action button ('Get in touch') */
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--ink-mid);
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.25s;
+        }
+
+        .btn-secondary:hover {
+            color: var(--accent);
+        }
+
+        /* Circular arrow wrapper for secondary button */
+        .btn-arrow {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1.5px solid currentColor;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            transition: transform 0.35s var(--ease), background 0.3s, color 0.3s;
+        }
+
+        .btn-secondary:hover .btn-arrow {
+            transform: rotate(45deg);
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
+        }
+
+        /* ==========================================================================
+           2.20 FLOATING GLASS BACKGROUND & AURA GLOW EFFECTS
+           ========================================================================== */
+
+        /* Default theme tokens for floating shapes and background glows */
+        :root {
+            --bg-glow: radial-gradient(circle, rgba(232, 49, 90, 0.16) 0%, rgba(244, 163, 64, 0.09) 50%, rgba(0, 0, 0, 0) 70%);
+            --shape-border: rgba(232, 49, 90, 0.3);
+            --shape-bg: rgba(232, 49, 90, 0.04);
+            --shape-stroke: rgba(232, 49, 90, 0.2);
+        }
+
+        /* Fixed full-screen wrapper behind all content for backdrop visual elements */
+        .global-backdrop {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            /* Allows clicking through to interactive layers beneath */
+            z-index: -1;
+            /* Sit underneath the main site content */
+            overflow: hidden;
+        }
+
+        /* --- Dynamic Backdrop Themes (Toggled via JS on section intersection) --- */
+
+        /* About section backdrop theme (orange glow) */
+        .global-backdrop.backdrop-about {
+            --bg-glow: radial-gradient(circle, rgba(244, 163, 64, 0.2) 0%, rgba(232, 49, 90, 0.08) 50%, rgba(0, 0, 0, 0) 70%);
+            --shape-border: rgba(244, 163, 64, 0.35);
+            --shape-bg: rgba(244, 163, 64, 0.05);
+            --shape-stroke: rgba(244, 163, 64, 0.22);
+        }
+
+        /* Education section backdrop theme (teal-green glow) */
+        .global-backdrop.backdrop-education {
+            --bg-glow: radial-gradient(circle, rgba(8, 145, 178, 0.2) 0%, rgba(34, 197, 94, 0.08) 50%, rgba(0, 0, 0, 0) 70%);
+            --shape-border: rgba(8, 145, 178, 0.35);
+            --shape-bg: rgba(8, 145, 178, 0.05);
+            --shape-stroke: rgba(8, 145, 178, 0.22);
+        }
+
+        /* Experience section backdrop theme (purple-pink glow) */
+        .global-backdrop.backdrop-experience {
+            --bg-glow: radial-gradient(circle, rgba(139, 92, 246, 0.26) 0%, rgba(236, 72, 153, 0.12) 50%, rgba(0, 0, 0, 0) 70%);
+            --shape-border: rgba(255, 255, 255, 0.28);
+            --shape-bg: rgba(255, 255, 255, 0.08);
+            --shape-stroke: rgba(255, 255, 255, 0.22);
+        }
+
+        /* Skills section backdrop theme (green-blue glow) */
+        .global-backdrop.backdrop-skills {
+            --bg-glow: radial-gradient(circle, rgba(34, 197, 94, 0.2) 0%, rgba(8, 145, 178, 0.08) 50%, rgba(0, 0, 0, 0) 70%);
+            --shape-border: rgba(34, 197, 94, 0.35);
+            --shape-bg: rgba(34, 197, 94, 0.05);
+            --shape-stroke: rgba(34, 197, 94, 0.22);
+        }
+
+        /* Projects section backdrop theme (pink-purple glow) */
+        .global-backdrop.backdrop-projects {
+            --bg-glow: radial-gradient(circle, rgba(236, 72, 153, 0.2) 0%, rgba(139, 92, 246, 0.08) 50%, rgba(0, 0, 0, 0) 70%);
+            --shape-border: rgba(236, 72, 153, 0.35);
+            --shape-bg: rgba(236, 72, 153, 0.05);
+            --shape-stroke: rgba(236, 72, 153, 0.22);
+        }
+
+        /* Certifications section backdrop theme (orange-red glow) */
+        .global-backdrop.backdrop-certifications {
+            --bg-glow: radial-gradient(circle, rgba(244, 163, 64, 0.2) 0%, rgba(232, 49, 90, 0.08) 50%, rgba(0, 0, 0, 0) 70%);
+            --shape-border: rgba(244, 163, 64, 0.35);
+            --shape-bg: rgba(244, 163, 64, 0.05);
+            --shape-stroke: rgba(244, 163, 64, 0.22);
+        }
+
+        /* Contact section backdrop theme (red-purple glow) */
+        .global-backdrop.backdrop-contact {
+            --bg-glow: radial-gradient(circle, rgba(232, 49, 90, 0.24) 0%, rgba(139, 92, 246, 0.08) 50%, rgba(0, 0, 0, 0) 70%);
+            --shape-border: rgba(232, 49, 90, 0.35);
+            --shape-bg: rgba(232, 49, 90, 0.05);
+            --shape-stroke: rgba(232, 49, 90, 0.22);
+        }
+
+        /* Overlay grid of tiny dots */
+        .dot-matrix {
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1.5px, transparent 1.5px);
+            background-size: 36px 36px;
+            opacity: 0.85;
+            z-index: -3;
+        }
+
+        /* Radial cursor-following glow highlight */
+        .interactive-glow {
+            position: absolute;
+            width: 700px;
+            height: 700px;
+            background: var(--bg-glow);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: -2;
+            will-change: left, top;
+            /* Performance hints for browser rendering engine */
+            transition: background 0.8s var(--ease);
+        }
+
+        /* Base properties for floating glass components in background */
+        .floating-glass {
+            position: absolute;
+            will-change: transform;
+            opacity: 0.75;
+            transition: transform 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* --- Floating Shapes Positions --- */
+        .shape-cube {
+            top: 25%;
+            right: 8%;
+        }
+
+        .shape-cube-2 {
+            top: 12%;
+            left: 12%;
+        }
+
+        .shape-cube-3 {
+            top: 68%;
+            left: 45%;
+        }
+
+        .shape-prism {
+            top: 43%;
+            right: 18%;
+        }
+
+        .shape-ring {
+            top: 55%;
+            left: 5%;
+        }
+
+        .shape-disk {
+            top: 78%;
+            right: 15%;
+        }
+
+        /* --- 3D Glass Cube Styling --- */
+        .glass-cube {
+            width: 80px;
+            height: 80px;
+            position: relative;
+            transform-style: preserve-3d;
+            /* Maintain 3D rendering context */
+            animation: spin-cube 20s infinite linear;
+        }
+
+        /* Smaller variants */
+        .glass-cube.cube-small {
+            width: 50px;
+            height: 50px;
+            animation: spin-cube-reverse 16s infinite linear;
+        }
+
+        .glass-cube.cube-xsmall {
+            width: 34px;
+            height: 34px;
+            animation: spin-cube 12s infinite linear;
+        }
+
+        /* Individual faces of the 3D Glass Cube */
+        .cube-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: var(--shape-bg);
+            border: 1px solid var(--shape-border);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.25);
+            transition: border-color 0.8s, background-color 0.8s, box-shadow 0.8s;
+        }
+
+        /* Large Cube Faces 3D placements */
+        .shape-cube .face-front {
+            transform: rotateY(0deg) translateZ(40px);
+        }
+
+        .shape-cube .face-back {
+            transform: rotateY(180deg) translateZ(40px);
+        }
+
+        .shape-cube .face-right {
+            transform: rotateY(90deg) translateZ(40px);
+        }
+
+        .shape-cube .face-left {
+            transform: rotateY(-90deg) translateZ(40px);
+        }
+
+        .shape-cube .face-top {
+            transform: rotateX(90deg) translateZ(40px);
+        }
+
+        .shape-cube .face-bottom {
+            transform: rotateX(-90deg) translateZ(40px);
+        }
+
+        /* Small Cube Faces 3D placements */
+        .shape-cube-2 .face-front {
+            transform: rotateY(0deg) translateZ(25px);
+        }
+
+        .shape-cube-2 .face-back {
+            transform: rotateY(180deg) translateZ(25px);
+        }
+
+        .shape-cube-2 .face-right {
+            transform: rotateY(90deg) translateZ(25px);
+        }
+
+        .shape-cube-2 .face-left {
+            transform: rotateY(-90deg) translateZ(25px);
+        }
+
+        .shape-cube-2 .face-top {
+            transform: rotateX(90deg) translateZ(25px);
+        }
+
+        .shape-cube-2 .face-bottom {
+            transform: rotateX(-90deg) translateZ(25px);
+        }
+
+        /* Extra Small Cube Faces 3D placements */
+        .shape-cube-3 .face-front {
+            transform: rotateY(0deg) translateZ(17px);
+        }
+
+        .shape-cube-3 .face-back {
+            transform: rotateY(180deg) translateZ(17px);
+        }
+
+        .shape-cube-3 .face-right {
+            transform: rotateY(90deg) translateZ(17px);
+        }
+
+        .shape-cube-3 .face-left {
+            transform: rotateY(-90deg) translateZ(17px);
+        }
+
+        .shape-cube-3 .face-top {
+            transform: rotateX(90deg) translateZ(17px);
+        }
+
+        .shape-cube-3 .face-bottom {
+            transform: rotateX(-90deg) translateZ(17px);
+        }
+
+        /* --- 3D Glass Prism (Crystal) Styling --- */
+        .glass-prism {
+            width: 36px;
+            height: 80px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: spin-prism 22s infinite linear;
+        }
+
+        .prism-face {
+            position: absolute;
+            background: var(--shape-bg);
+            border: 1px solid var(--shape-border);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.2);
+            transition: border-color 0.8s, background-color 0.8s;
+        }
+
+        /* 3D face placement transformations for the rectangular prism */
+        .prism-front {
+            width: 36px;
+            height: 80px;
+            transform: rotateY(0deg) translateZ(18px);
+        }
+
+        .prism-back {
+            width: 36px;
+            height: 80px;
+            transform: rotateY(180deg) translateZ(18px);
+        }
+
+        .prism-right {
+            width: 36px;
+            height: 80px;
+            transform: rotateY(90deg) translateZ(18px);
+        }
+
+        .prism-left {
+            width: 36px;
+            height: 80px;
+            transform: rotateY(-90deg) translateZ(18px);
+        }
+
+        .prism-top {
+            width: 36px;
+            height: 36px;
+            transform: rotateX(90deg) translateZ(18px);
+            top: -18px;
+        }
+
+        .prism-bottom {
+            width: 36px;
+            height: 36px;
+            transform: rotateX(-90deg) translateZ(62px);
+            top: -18px;
+        }
+
+        /* --- Rotation Keyframes --- */
+
+        /* Regular cube rotation animation */
+        @keyframes spin-cube {
+            0% {
+                transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+            }
+
+            100% {
+                transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg);
+            }
+        }
+
+        /* Reverse cube rotation animation (used to introduce movement contrast) */
+        @keyframes spin-cube-reverse {
+            0% {
+                transform: rotateX(360deg) rotateY(0deg) rotateZ(360deg);
+            }
+
+            100% {
+                transform: rotateX(0deg) rotateY(360deg) rotateZ(0deg);
+            }
+        }
+
+        /* Crystal prism rotation animation */
+        @keyframes spin-prism {
+            0% {
+                transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+            }
+
+            100% {
+                transform: rotateX(360deg) rotateY(-360deg) rotateZ(180deg);
+            }
+        }
+
+        /* --- Glass SVGs Transitions & Visual Properties --- */
+        .glass-svg-fill {
+            stroke: var(--shape-bg);
+            transition: stroke 0.8s;
+        }
+
+        .glass-svg-stroke {
+            stroke: var(--shape-border);
+            transition: stroke 0.8s;
+        }
+
+        .glass-svg-bg {
+            fill: var(--shape-bg);
+            stroke: var(--shape-border);
+            transition: fill 0.8s, stroke 0.8s;
+        }
+
+        .glass-svg-line {
+            stroke: var(--shape-stroke);
+            transition: stroke 0.8s;
+        }
+
+        /* Slow floating and slow rotation classes for non-3D background shapes */
+        .float-slow {
+            animation: float-slow 14s infinite ease-in-out alternate;
+        }
+
+        .rotate-slow {
+            animation: rotate-slow 28s infinite linear;
+        }
+
+        /* Floater translation keyframes */
+        @keyframes float-slow {
+            0% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            100% {
+                transform: translateY(30px) rotate(15deg);
+            }
+        }
+
+        /* Spinner keyframes */
+        @keyframes rotate-slow {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Floating translation keyframes (Left/Top elements hover drift) */
+        @keyframes float1 {
+
+            0%,
+            100% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-8px) translateX(3px) rotate(1deg);
+            }
+        }
+
+        /* Floating translation keyframes (Right/Bottom elements hover drift) */
+        @keyframes float2 {
+
+            0%,
+            100% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(8px) translateX(-3px) rotate(-1deg);
+            }
+        }
+
+        /* --- Hero Right Column (Photo & Stats Visual Blocks) --- */
+
+        /* Flex wrapper aligning photo and stats to the right */
+        .hero-right {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 28px;
+        }
+
+        /* Fixed container dimensions for the profile photo */
+        .hero-photo-wrap {
+            position: relative;
+            width: 300px;
+            height: 360px;
+        }
+
+        /* Inner container clipping the profile image and applying background gradients */
+        .hero-photo {
+            width: 100%;
+            height: 100%;
+            border-radius: var(--radius-lg);
+            background: linear-gradient(145deg, #1b1b22 0%, #111115 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Fallback text initial if profile picture fails to render */
+        .hero-photo-initial {
+            font-size: 5rem;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.12);
+            letter-spacing: -0.05em;
+            line-height: 1;
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Decorative glowing fluid circle sitting behind the profile photo */
+        .hero-blob {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            width: 130px;
+            height: 130px;
+            background: var(--accent);
+            border-radius: 50% 20% 50% 20%;
+            animation: blob-morph 7s infinite ease-in-out;
+            opacity: 0.12;
+            z-index: 0;
+        }
+
+        /* Morphing keyframe transitions for the background blob shape */
+        @keyframes blob-morph {
+
+            0%,
+            100% {
+                border-radius: 50% 20% 50% 20%;
+                transform: rotate(0deg);
+            }
+
+            50% {
+                border-radius: 20% 50% 20% 50%;
+                transform: rotate(40deg);
+            }
+        }
+
+        /* Tiny floating cards/tags hovering around the profile photo */
+        .hero-float-tag {
+            position: absolute;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 10px 14px;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Floating pill 1 position (MCA Student) */
+        .hft-1 {
+            bottom: 28px;
+            left: -56px;
+            animation: float1 4s infinite ease-in-out;
+        }
+
+        /* Floating pill 2 position (Location tag) */
+        .hft-2 {
+            top: 20px;
+            right: -44px;
+            animation: float2 5s infinite ease-in-out;
+        }
+
+        /* Tag descriptions/labels */
+        .float-label {
+            font-size: 0.62rem;
+            font-weight: 600;
+            color: var(--ink-muted);
+            letter-spacing: 0.06em;
+            margin-bottom: 2px;
+        }
+
+        /* Tag bold value contents */
+        .float-val {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--ink);
+            letter-spacing: -0.03em;
+        }
+
+        /* Horizontal row containing hero stat boxes */
+        .hero-stats {
+            display: flex;
+            gap: 28px;
+        }
+
+        /* Individual stat numeric cell */
+        .hero-stat {
+            text-align: center;
+        }
+
+        /* Large count numbers */
+        .stat-num {
+            font-size: 1.9rem;
+            font-weight: 900;
+            color: var(--ink);
+            letter-spacing: -0.05em;
+            line-height: 1;
+        }
+
+        /* Stat description labels underneath numbers */
+        .stat-lbl {
+            font-size: 0.65rem;
+            color: var(--ink-muted);
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+
+        /* --- Scroll Indicator (Bottom Center Mouse Animation) --- */
+
+        /* Floating guide text & mouse outline block */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.62rem;
+            color: var(--ink-muted);
+            letter-spacing: 0.16em;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        /* Mouse frame border styling */
+        .scroll-mouse {
+            width: 20px;
+            height: 32px;
+            border: 1.5px solid var(--ink-muted);
+            border-radius: 10px;
+            position: relative;
+        }
+
+        /* Moving wheel animation dot inside mouse frame */
+        .scroll-mouse::before {
+            content: '';
+            position: absolute;
+            top: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2.5px;
+            height: 6px;
+            background: var(--ink-muted);
+            border-radius: 2px;
+            animation: scroll-pulse 1.8s infinite ease-in-out;
+        }
+
+        /* ==========================================================================
+           2.8 INFINITE MARQUEE STRIP
+           ========================================================================== */
+
+        /* Parent positioning context for the sliding text marquee band */
+        .marquee-container {
+            position: relative;
+            padding: 70px 0;
+            overflow: hidden;
+            margin: 30px 0;
+        }
+
+        /* Rotated visual band background track */
+        .marquee-wrap {
+            padding: 26px 0;
+            overflow: hidden;
+            background: rgba(12, 12, 14, 0.6);
+            border-top: 1.5px solid rgba(255, 56, 100, 0.25);
+            border-bottom: 1.5px solid rgba(255, 56, 100, 0.25);
+            backdrop-filter: blur(20px) saturate(1.4);
+            -webkit-backdrop-filter: blur(20px) saturate(1.4);
+            transform: rotate(-1.5deg) scale(1.02);
+            /* Diagonal tilt style */
+            width: 120vw;
+            margin-left: -10vw;
+            box-shadow: 0 20px 48px rgba(0, 0, 0, 0.3), inset 0 0 20px rgba(255, 56, 100, 0.05);
+        }
+
+        /* Moving flex container holding all list nodes */
+        .marquee-track {
+            display: flex;
+            gap: 60px;
+            animation: marquee 24s linear infinite;
+            width: max-content;
+            align-items: center;
+        }
+
+        /* Pause sliding movement when hovering over the marquee track */
+        .marquee-wrap:hover .marquee-track {
+            animation-play-state: paused;
+        }
+
+        /* Slide track continuously from right to left by half width */
+        @keyframes marquee {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* Individual text labels inside the sliding marquee track */
+        .marquee-item {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            font-size: 1.8rem;
+            font-weight: 900;
+            letter-spacing: -0.01em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            background: linear-gradient(90deg, #ffffff 0%, var(--accent) 50%, #ffffff 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: textShimmer 4s linear infinite;
+            transition: transform 0.3s;
+        }
+
+        /* Background gradient movement shimmer keyframes */
+        @keyframes textShimmer {
+            0% {
+                background-position: 0% center;
+            }
+
+            100% {
+                background-position: -200% center;
+            }
+        }
+
+        .marquee-item:hover {
+            transform: scale(1.05);
+        }
+
+        /* Star icon between words in marquee */
+        .m-star {
+            font-size: 1.4rem;
+            color: var(--accent);
+            display: inline-block;
+            animation: spinStar 6s linear infinite;
+            text-shadow: 0 0 15px var(--accent);
+            flex-shrink: 0;
+            line-height: 1;
+            user-select: none;
+        }
+
+        /* Continuous rotation keyframes for marquee stars */
+        @keyframes spinStar {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ==========================================================================
+           2.9 SECTION HEADINGS & EYEBROWS (COMMON LAYOUT CHROME)
+           ========================================================================== */
+
+        /* Small label subtitle sitting above section titles */
+        .section-eyebrow {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        /* Decorative prefix line before eyebrow label */
+        .section-eyebrow::before {
+            content: '';
+            width: 22px;
+            height: 1.5px;
+            background: var(--accent);
+            flex-shrink: 0;
+        }
+
+        /* Large clean heading titles for main page sections */
+        .section-heading {
+            font-size: clamp(2rem, 4vw, 3.4rem);
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            line-height: 1.08;
+            color: var(--ink);
+            margin-bottom: 14px;
+        }
+
+        /* Accent font styling inside header titles */
+        .section-heading em {
+            font-style: italic;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        /* Sub-heading description paragraphs */
+        .section-body {
+            font-size: 1rem;
+            color: var(--ink-muted);
+            line-height: 1.78;
+            max-width: 500px;
+        }
+
+        /* ==========================================================================
+           2.10 ABOUT ME SECTION
+           ========================================================================== */
+
+        /* Layout spacing pads for About block */
+        #about {
+            padding: 130px 0;
+        }
+
+        /* Grid layout with visual card left column, profile story right column */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 88px;
+            align-items: center;
+        }
+
+        /* Visual photo wrapper positioning context */
+        .about-card-wrap {
+            position: relative;
+        }
+
+        /* Solid surface card containing introduction stats & highlights */
+        .about-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 36px;
+            box-shadow: 0 20px 48px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.45s var(--ease);
+        }
+
+        /* Hover indicator colored border strip */
+        .about-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--accent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.45s var(--ease);
+            z-index: 2;
+        }
+
+        .about-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .about-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 64px rgba(255, 56, 100, 0.12);
+            border-color: var(--accent);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Miniature header row with thumbnail inside about card */
+        .a-av-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+        /* Circular image avatar inside card */
+        .a-av {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            border: 2px solid var(--border);
+            background: linear-gradient(135deg, #f4a340, #e8315a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: #fff;
+            flex-shrink: 0;
+            overflow: hidden;
+            transition: border-color 0.3s var(--ease);
+        }
+
+        .about-card:hover .a-av {
+            border-color: var(--accent);
+        }
+
+        /* Bold name label inside avatar row */
+        .a-av-name {
+            font-size: 0.93rem;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        /* Muted title string under name */
+        .a-av-role {
+            font-size: 0.72rem;
+            color: var(--ink-muted);
+            font-weight: 500;
+        }
+
+        /* Styled blockquote box for featured quotes */
+        .a-quote {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-style: italic;
+            font-size: 1rem;
+            color: var(--ink-muted);
+            line-height: 1.72;
+            border-left: 3px solid var(--border);
+            padding-left: 16px;
+            margin-bottom: 20px;
+            transition: all 0.3s var(--ease);
+        }
+
+        .about-card:hover .a-quote {
+            color: var(--ink);
+            border-color: var(--accent);
+        }
+
+        /* Skill chips tag list container */
+        .a-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        /* Individual mini rounded label tag */
+        .a-chip {
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 100px;
+            border: 1px solid var(--border);
+            color: var(--ink-mid);
+            background: rgba(255, 255, 255, 0.03);
+            transition: all 0.3s var(--ease);
+        }
+
+        .about-card:hover .a-chip {
+            border-color: rgba(255, 56, 100, 0.2);
+            background: rgba(255, 56, 100, 0.03);
+            color: var(--ink-mid);
+        }
+
+        .a-chip:hover {
+            background: var(--accent) !important;
+            color: #fff !important;
+            border-color: var(--accent) !important;
+            transform: scale(1.05);
+            box-shadow: 0 6px 16px rgba(255, 56, 100, 0.2);
+        }
+
+        /* Floating status card overlays over main visuals */
+        .a-float {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 11px 15px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+            transition: all 0.4s var(--ease);
+        }
+
+        .a-float:hover {
+            border-color: var(--accent);
+            transform: scale(1.05);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Top right float tag (Availability status) */
+        .a-float-1 {
+            top: -22px;
+            right: -22px;
+            animation: float1 4s infinite ease-in-out;
+        }
+
+        /* Bottom left float tag (Base location) */
+        .a-float-2 {
+            bottom: -18px;
+            left: -18px;
+            animation: float2 5.5s infinite ease-in-out;
+        }
+
+        /* Float tag small helper text */
+        .a-fl-label {
+            font-size: 0.62rem;
+            font-weight: 600;
+            color: var(--ink-muted);
+            margin-bottom: 2px;
+        }
+
+        /* Float tag bold content text */
+        .a-fl-val {
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: var(--ink);
+        }
+
+        /* Paragraphs under about content */
+        .about-text .about-body {
+            font-size: 0.97rem;
+            color: var(--ink-muted);
+            line-height: 1.82;
+            margin-bottom: 20px;
+        }
+
+        .about-text .about-body strong {
+            color: var(--ink);
+            font-weight: 700;
+        }
+
+        /* Miniature 2-column grid layout for skill progress bars */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-top: 32px;
+        }
+
+        /* Tag text description label in progress row */
+        .sk-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--ink-mid);
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 7px;
+        }
+
+        .sk-label span {
+            color: var(--ink-muted);
+            font-weight: 500;
+        }
+
+        /* Background track for progress bar */
+        .sk-bar {
+            height: 3.5px;
+            background: var(--border);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        /* Dynamic animated color fill for progress metrics */
+        .sk-fill {
+            height: 100%;
+            background: var(--ink);
+            border-radius: 2px;
+            width: 0;
+            transition: width 1.3s var(--ease);
+        }
+
+        /* ==========================================================================
+           2.11 EDUCATION SECTION
+           ========================================================================== */
+
+        #education {
+            padding: 130px 0;
+            background: transparent;
+        }
+
+        /* 2-column layout block containing school blocks */
+        .edu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            margin-top: 48px;
+        }
+
+        /* Card panels representing academic periods */
+        .edu-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 44px;
+            position: relative;
+            transition: all 0.45s var(--ease);
+            overflow: hidden;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        /* Top hover border indicator line */
+        .edu-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--accent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.45s var(--ease);
+        }
+
+        .edu-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        /* Hover animation properties shifting background color & borders */
+        .edu-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 24px 56px rgba(255, 56, 100, 0.12);
+            border-color: var(--accent);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        /* Layout header for education labels & icons */
+        .edu-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        /* Status tag (Active/Completed/Grade values) */
+        .edu-badge-tag {
+            font-size: 0.65rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 6px 14px;
+            border-radius: 100px;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        /* Color variations for active vs. grade statuses */
+        .edu-badge-tag.active {
+            background: rgba(34, 197, 94, 0.1);
+            color: #22c55e;
+            border: 1px solid rgba(34, 197, 94, 0.2);
+        }
+
+        .edu-badge-tag.grade {
+            background: rgba(255, 170, 64, 0.1);
+            color: var(--accent-warm);
+            border: 1px solid rgba(255, 170, 64, 0.2);
+        }
+
+        /* Decorative icon sizing */
+        .edu-icon {
+            font-size: 2.2rem;
+            line-height: 1;
+        }
+
+        /* Date range formatting text */
+        .edu-period {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 12px;
+        }
+
+        /* Major degree title label */
+        .edu-degree {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--ink);
+            line-height: 1.3;
+            margin-bottom: 8px;
+            letter-spacing: -0.02em;
+        }
+
+        /* School/College subtitle */
+        .edu-school {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--ink-mid);
+            margin-bottom: 14px;
+        }
+
+        /* Body description for courses/activities */
+        .edu-desc {
+            font-size: 0.88rem;
+            color: var(--ink-muted);
+            line-height: 1.68;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        /* Focus area list title */
+        .edu-focus-title {
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--ink-muted);
+            margin-bottom: 12px;
+        }
+
+        /* Focus areas list wrap */
+        .edu-focus-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        /* Micro outline label for coursework subjects */
+        .edu-focus-tag {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--ink-mid);
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            padding: 5px 12px;
+            border-radius: 100px;
+            transition: all 0.3s;
+        }
+
+        .edu-card:hover .edu-focus-tag {
+            border-color: rgba(255, 56, 100, 0.2);
+            background: rgba(255, 56, 100, 0.03);
+            color: var(--ink);
+        }
+
+        /* ==========================================================================
+           2.12 WORK EXPERIENCE SECTION
+           ========================================================================== */
+
+        #experience {
+            padding: 130px 0;
+            background: transparent;
+            color: var(--ink);
+        }
+
+        /* Centered column container for job roles */
+        .exp-single-container {
+            margin-top: 48px;
+            margin-left: auto;
+            margin-right: auto;
+            max-width: 860px;
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        /* Panel wrapper representing professional roles */
+        .exp-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 50px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.45s var(--ease);
+        }
+
+        /* Top hover border indicator line */
+        .exp-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--accent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.45s var(--ease);
+            z-index: 2;
+        }
+
+        .exp-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .exp-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 64px rgba(255, 56, 100, 0.12);
+            border-color: var(--accent);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Label tag marking employment types */
+        .exp-tag {
+            display: inline-block;
+            font-size: 0.65rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent);
+            background: rgba(255, 56, 100, 0.08);
+            border: 1px solid rgba(255, 56, 100, 0.18);
+            padding: 6px 14px;
+            border-radius: 100px;
+            margin-bottom: 20px;
+            transition: all 0.3s var(--ease);
+        }
+
+        .exp-card:hover .exp-tag {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+            box-shadow: 0 4px 12px rgba(255, 56, 100, 0.2);
+        }
+
+        /* Bold job role title label */
+        .exp-role-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--ink);
+            letter-spacing: -0.02em;
+            margin-bottom: 8px;
+        }
+
+        /* Company name and physical location values */
+        .exp-company-location {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--ink-mid);
+            margin-bottom: 12px;
+        }
+
+        /* Duration date ranges */
+        .exp-time-period {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--accent-warm);
+            margin-bottom: 30px;
+            letter-spacing: 0.02em;
+        }
+
+        /* List containing detail bullets */
+        .exp-points {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* Bullet detail layout spacing */
+        .exp-point {
+            position: relative;
+            padding-left: 28px;
+            font-size: 0.95rem;
+            color: var(--ink-muted);
+            line-height: 1.62;
+            transition: all 0.3s var(--ease);
+        }
+
+        .exp-card:hover .exp-point {
+            color: var(--ink-mid);
+        }
+
+        /* Custom star indicator prefix before list bullet details */
+        .exp-point::before {
+            content: '✦';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-size: 1rem;
+            transition: transform 0.3s var(--ease), text-shadow 0.3s var(--ease);
+        }
+
+        .exp-card:hover .exp-point::before {
+            transform: scale(1.2) rotate(15deg);
+            text-shadow: 0 0 8px var(--accent);
+        }
+
+        /* ==========================================================================
+           2.13 TECHNICAL SKILLS SECTION
+           ========================================================================== */
+        /* ==========================================================================
+           2.13 TECHNICAL SKILLS SECTION
+           ========================================================================== */
+
+        #skills {
+            padding: 130px 0;
+            background: transparent;
+        }
+
+        /* 3-column layout grid containing category cards */
+        .skills-category-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 48px;
+        }
+
+        /* Interactive card module grouping related tech items */
+        .skill-cat-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.45s var(--ease);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        /* Top colored accent line animated on card hover */
+        .skill-cat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--accent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.45s var(--ease);
+            z-index: 2;
+        }
+
+        .skill-cat-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        /* Card transition styles on hover */
+        .skill-cat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 64px rgba(255, 56, 100, 0.12);
+            border-color: var(--accent);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Category title header text */
+        .skill-cat-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--ink);
+            margin-bottom: 24px;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .skill-cat-title span {
+            display: inline-block;
+            transition: transform 0.4s var(--ease);
+        }
+
+        .skill-cat-card:hover .skill-cat-title span {
+            transform: scale(1.18) rotate(-10deg);
+        }
+
+        /* Flex list containing technology tags */
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        /* Individual technology label pill */
+        .skill-item-tag {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--ink-muted);
+            background: rgba(255, 255, 255, 0.02);
+            padding: 10px 20px;
+            border-radius: 100px;
+            border: 1px solid var(--border);
+            transition: all 0.3s var(--ease);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .skill-cat-card:hover .skill-item-tag {
+            border-color: rgba(255, 56, 100, 0.18);
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--ink-mid);
+        }
+
+        /* Interactive tags hover transitions */
+        .skill-item-tag:hover {
+            background: var(--accent) !important;
+            color: #fff !important;
+            border-color: var(--accent) !important;
+            transform: scale(1.05);
+            box-shadow: 0 8px 24px rgba(255, 56, 100, 0.25);
+        }
+
+        /* Small bullet circle next to skill tag name */
+        .skill-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+            display: inline-block;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .skill-item-tag:hover .skill-dot {
+            background: #fff;
+            transform: scale(1.2);
+        }
+
+        /* ==========================================================================
+           2.14 SELECTED PROJECTS SECTION
+           ========================================================================== */
+
+        #projects {
+            padding: 130px 0;
+            background: transparent;
+        }
+
+        /* Header row grouping section title with visual count indicator */
+        .work-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 64px;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        /* Tiny metric count text */
+        .work-count {
+            font-size: 0.75rem;
+            color: var(--ink-muted);
+            font-weight: 500;
+            letter-spacing: 0.06em;
+        }
+
+        /* Vertically aligned column container for project modules */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+        }
+
+        /* Primary parent positioning context panel representing a project */
+        .project-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            position: relative;
+            transition: all 0.45s var(--ease);
+            transform-style: preserve-3d;
+            will-change: transform;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        /* Hover indicator colored border strip */
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--accent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.45s var(--ease);
+            z-index: 2;
+        }
+
+        .project-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 64px rgba(255, 56, 100, 0.12);
+            border-color: var(--accent);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Split grid layout for large display cards (image left, text right) */
+        .project-card.large {
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+        }
+
+        /* Visual image background wrapper of the card */
+        .project-thumb {
+            overflow: hidden;
+            position: relative;
+            background: var(--bg-alt);
+            aspect-ratio: 16/10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        /* Visual thumbnail settings inside split-grid card mode */
+        .project-card.large .project-thumb {
+            aspect-ratio: auto;
+            min-height: 300px;
+            border-bottom: none;
+            border-right: 1px solid var(--border);
+        }
+
+        /* Inner container displaying decorative mock interfaces/artworks */
+        .thumb-inner {
+            width: 82%;
+            height: 82%;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.18);
+            transition: transform 0.65s var(--ease);
+        }
+
+        .project-card:hover .thumb-inner {
+            transform: scale(1.04) translateY(-5px);
+        }
+
+        /* Description layout area of the card */
+        .project-info {
+            padding: 24px 28px 28px;
+        }
+
+        .project-card.large .project-info {
+            padding: 44px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Visual card ID badge (e.g. 01, 02) */
+        .p-num {
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: var(--accent);
+            background: rgba(255, 56, 100, 0.08);
+            border: 1px solid rgba(255, 56, 100, 0.15);
+            padding: 4px 10px;
+            border-radius: 6px;
+            display: inline-block;
+            margin-bottom: 16px;
+            letter-spacing: 0.05em;
+        }
+
+        /* Large project title */
+        .p-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--ink);
+            line-height: 1.35;
+            margin-bottom: 12px;
+            letter-spacing: -0.02em;
+        }
+
+        .project-card.large .p-title {
+            font-size: 1.7rem;
+            margin-bottom: 18px;
+        }
+
+        /* Details paragraph */
+        .p-desc {
+            font-size: 0.88rem;
+            color: var(--ink-muted);
+            line-height: 1.72;
+            margin-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 20px;
+        }
+
+        /* Container for technology tag pills used in project */
+        .p-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        /* Technology label pill */
+        .ptag {
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 100px;
+            border: 1px solid var(--border);
+            color: var(--ink-mid);
+            background: rgba(255, 255, 255, 0.03);
+            transition: all 0.3s var(--ease);
+        }
+
+        .project-card:hover .ptag {
+            border-color: rgba(255, 56, 100, 0.2);
+            background: rgba(255, 56, 100, 0.03);
+            color: var(--ink-mid);
+        }
+
+        .ptag:hover {
+            background: var(--accent) !important;
+            color: #fff !important;
+            border-color: var(--accent) !important;
+            transform: scale(1.05);
+            box-shadow: 0 6px 16px rgba(255, 56, 100, 0.25);
+        }
+
+        /* External code/live link button */
+        .p-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--ink);
+            text-decoration: none;
+            transition: color 0.25s, transform 0.25s var(--ease);
+        }
+
+        .p-link:hover {
+            color: var(--accent);
+            transform: translateX(4px);
+        }
+
+        /* Small round arrow icon of link */
+        .p-link-arr {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 1.5px solid currentColor;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            transition: transform 0.3s, background 0.3s, border-color 0.3s, color 0.3s;
+        }
+
+        .p-link:hover .p-link-arr {
+            transform: rotate(45deg);
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
+        }
+
+        /* ==========================================================================
+           2.15 CERTIFICATIONS SECTION
+           ========================================================================== */
+
+        #certifications {
+            padding: 130px 0;
+            background: transparent;
+        }
+
+        /* Auto-fitting grid containing certification panels */
+        .certs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+            margin-top: 48px;
+        }
+
+        /* Certification panel modules */
+        .cert-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.45s var(--ease);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 180px;
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+        }
+
+        /* Top hover border indicator line */
+        .cert-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--accent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.45s var(--ease);
+            z-index: 2;
+        }
+
+        .cert-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .cert-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 64px rgba(255, 56, 100, 0.12);
+            border-color: var(--accent);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Small badge specifying source / category */
+        .cert-badge {
+            display: inline-block;
+            font-size: 0.65rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent);
+            background: rgba(255, 56, 100, 0.08);
+            border: 1px solid rgba(255, 56, 100, 0.18);
+            padding: 5px 12px;
+            border-radius: 100px;
+            margin-bottom: 18px;
+            align-self: flex-start;
+            transition: all 0.3s var(--ease);
+        }
+
+        .cert-card:hover .cert-badge {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+            box-shadow: 0 4px 12px rgba(255, 56, 100, 0.2);
+        }
+
+        /* Course / program title */
+        .cert-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--ink);
+            line-height: 1.4;
+            margin-bottom: 12px;
+            letter-spacing: -0.01em;
+        }
+
+        /* Issuer name label */
+        .cert-issuer {
+            font-size: 0.78rem;
+            color: var(--ink-muted);
+            font-weight: 500;
+            margin-top: auto;
+            transition: color 0.3s var(--ease);
+        }
+
+        .cert-card:hover .cert-issuer {
+            color: var(--accent-warm);
+        }
+
+        /* ==========================================================================
+           2.16 CONTACT FORM & INFORMATION CARDS
+           ========================================================================== */
+
+        #contact {
+            padding: 130px 0;
+            background: transparent;
+        }
+
+        /* 2-column layout grid separating links and the submission form */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 88px;
+            margin-top: 60px;
+        }
+
+        /* Big callout email link text */
+        .c-email {
+            display: inline-block;
+            font-size: clamp(1.1rem, 2.2vw, 1.8rem);
+            font-weight: 800;
+            color: var(--ink);
+            text-decoration: none;
+            letter-spacing: -0.04em;
+            margin: 20px 0 28px;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        /* Dynamic underline layout */
+        .c-email::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.4s var(--ease);
+        }
+
+        .c-email:hover {
+            color: var(--accent);
+        }
+
+        .c-email:hover::after {
+            width: 100%;
+        }
+
+        /* Container grouping social tags */
+        .social-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* Small link pill for social platforms */
+        .soc-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--ink-mid);
+            text-decoration: none;
+            padding: 9px 16px;
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            transition: all 0.3s;
+        }
+
+        .soc-link:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: rgba(232, 49, 90, 0.04);
+            transform: translateY(-2px);
+        }
+
+        /* Form wrapper container */
+        .contact-form-wrap {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 48px;
+            box-shadow: 0 20px 48px rgba(0, 0, 0, 0.15);
+            position: relative;
+            overflow: hidden;
+            transition: border-color 0.4s var(--ease);
+        }
+
+        /* Hover indicator top line */
+        .contact-form-wrap::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--accent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.45s var(--ease);
+        }
+
+        .contact-form-wrap:hover::before {
+            transform: scaleX(1);
+        }
+
+        .contact-form-wrap:hover {
+            border-color: var(--accent);
+        }
+
+        /* Flex container organizing form structure vertically */
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        /* Form input label headers */
+        .f-label {
+            display: block;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            color: var(--ink-muted);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        /* Input fields and textareas styling */
+        .f-input,
+        .f-textarea {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 14px 18px;
+            font-size: 0.9rem;
+            color: var(--ink);
+            font-family: 'Outfit', sans-serif;
+            outline: none;
+            transition: border-color 0.3s, box-shadow 0.3s, background-color 0.3s;
+        }
+
+        .f-input:focus,
+        .f-textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(255, 56, 100, 0.12);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .f-textarea {
+            min-height: 116px;
+            resize: vertical;
+        }
+
+        /* Submit action button */
+        .f-submit {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            align-self: flex-start;
+            background: #fff;
+            color: #0c0c0e;
+            border: none;
+            border-radius: 100px;
+            padding: 15px 30px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            font-family: 'Outfit', sans-serif;
+            transition: background 0.3s, color 0.3s, transform 0.2s, box-shadow 0.3s;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+        }
+
+        .f-submit:hover {
+            background: var(--accent);
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 36px rgba(255, 56, 100, 0.28);
+        }
+
+        /* ==========================================================================
+           2.17 CONTACT INFO CARDS (SUB-ELEMENTS)
+           ========================================================================== */
+
+        /* Layout container cell for quick address / tel / email indicators */
+        .c-info-card {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 24px 28px;
+            margin-bottom: 20px;
+            transition: all 0.4s var(--ease);
+        }
+
+        .c-info-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(255, 56, 100, 0.08);
+        }
+
+        /* Circular layout emoji / visual display key icon */
+        .c-info-icon {
+            font-size: 1.6rem;
+            width: 48px;
+            height: 48px;
+            background: rgba(255, 56, 100, 0.08);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .c-info-card:hover .c-info-icon {
+            background: var(--accent);
+            transform: scale(1.08) rotate(-10deg);
+        }
+
+        /* Label header of card info */
+        .c-info-label {
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--ink-muted);
+            margin-bottom: 4px;
+        }
+
+        /* Interactive display details link */
+        .c-info-link {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--ink);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        /* ==========================================================================
+           2.18 FOOTER
+           ========================================================================== */
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 80px 0 40px;
+            background: transparent;
+        }
+
+        /* Split grid layout of footer head (logo left, links right) */
+        .footer-top {
+            display: grid;
+            grid-template-columns: 1.2fr 2fr;
+            gap: 64px;
+            padding-bottom: 60px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        /* Brand tagline column */
+        .f-brand-col {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            max-width: 320px;
+        }
+
+        .f-brand-desc {
+            font-size: 0.88rem;
+            color: var(--ink-muted);
+            line-height: 1.72;
+        }
+
+        /* 3-column sub-grid grouping navigation categories in footer */
+        .f-links-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        /* Vertical link group stack */
+        .f-link-group {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        /* Sub-group title header label */
+        .f-group-title {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--ink);
+            margin-bottom: 8px;
+        }
+
+        /* Footer link item styles */
+        .f-links-grid a {
+            font-size: 0.85rem;
+            color: var(--ink-muted);
+            text-decoration: none;
+            transition: color 0.25s, transform 0.25s;
+            display: inline-block;
+            align-self: flex-start;
+        }
+
+        .f-links-grid a:hover {
+            color: var(--accent);
+            transform: translateX(4px);
+        }
+
+        /* Bottom footer copyright details line */
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 40px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        /* Branding text logo */
+        .f-logo {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--ink);
+            letter-spacing: -0.03em;
+            text-decoration: none;
+            transition: transform 0.3s;
+            display: inline-block;
+        }
+
+        .f-logo:hover {
+            transform: scale(1.05);
+        }
+
+        .f-logo span {
+            color: var(--accent);
+        }
+
+        .f-copy,
+        .f-credit {
+            font-size: 0.78rem;
+            color: var(--ink-muted);
+            font-weight: 500;
+        }
+
+        /* ==========================================================================
+           2.19 BACK TO TOP BUTTON
+           ========================================================================== */
+
+        #btt {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: #fff;
+            color: #0c0c0e;
+            border: none;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            transition: opacity 0.35s, transform 0.35s, background 0.3s, color 0.3s;
+            opacity: 0;
+            transform: translateY(12px);
+            z-index: 700;
+            cursor: pointer;
+        }
+
+        /* Visible state class toggled by JS scroll watcher */
+        #btt.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #btt:hover {
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 8px 24px rgba(255, 56, 100, 0.3);
+        }
+
+        /* ==========================================================================
+           2.21 MEDIA QUERIES & RESPONSIVENESS
+           ========================================================================== */
+
+        /* Tablet Portrait & Small Desktop viewport override adjustments */
+        @media (max-width: 980px) {
+
+            .hero-grid,
+            .about-grid,
+            .services-header,
+            .exp-header,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                /* Collapse grids to a single-column layout stack */
+            }
+
+            .hero-desc {
+                max-width: 100%;
+            }
+
+            .hero-actions {
+                justify-content: flex-start;
+            }
+
+            .hero-right {
+                align-items: flex-start;
+            }
+
+            .hero-photo-wrap {
+                width: 260px;
+                height: 310px;
+            }
+
+            .hft-1 {
+                left: -16px;
+            }
+
+            .hft-2 {
+                right: -16px;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .project-card.large {
+                grid-template-columns: 1fr;
+            }
+
+            .project-card.large .project-thumb {
+                min-height: 220px;
+            }
+
+            .edu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-category-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .exp-card {
+                padding: 30px;
+            }
+
+            .certs-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+                /* Hide sticky desktop horizontal links */
+            }
+
+            .nav-toggle {
+                display: flex;
+                /* Show hamburger burger toggle button */
+            }
+
+            .a-float-1,
+            .a-float-2 {
+                display: none;
+                /* Remove absolute floating tags to clear clutter */
+            }
+        }
+
+        /* Mobile phones viewport override adjustments */
+        @media (max-width: 600px) {
+            .container {
+                padding: 0 20px;
+            }
+
+            .work-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            #hero {
+                padding-top: 80px;
+            }
+
+            .hero-stats {
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===================================================================
+         HTML BODY CONTENT SECTION INDEX
+         -------------------------------------------------------------------
+         3.1  BACKDROP LAYERS & FLOATING SHAPES
+         3.2  CURTAIN LOADER
+         3.3  MOBILE NAVIGATION MENU OVERLAY
+         3.4  DESKTOP NAVIGATION BAR
+         3.5  SECTION: HERO
+         3.6  SECTION: INFINITE MARQUEE STRIP
+         3.7  SECTION: ABOUT ME
+         3.8  SECTION: EDUCATION
+         3.9  SECTION: WORK EXPERIENCE
+         3.10 SECTION: TECHNICAL SKILLS
+         3.11 SECTION: SELECTED PROJECTS
+         3.12 SECTION: CERTIFICATIONS
+         3.13 SECTION: CONTACT
+         3.14 FOOTER
+         3.15 BACK TO TOP BUTTON
+         =================================================================== -->
+
+    <!-- ===================================================================
+         3.1 BACKDROP LAYERS & FLOATING SHAPES
+         =================================================================== -->
+    <!-- START: Backdrop & Floating Glass Elements -->
+    <div class="global-backdrop backdrop-hero" aria-hidden="true">
+        <!-- Mouse aura glow element tracked by JS -->
+        <div class="interactive-glow" id="interactive-glow"></div>
+
+        <!-- Dot matrix grid pattern overlay -->
+        <div class="dot-matrix"></div>
+
+        <!-- Floating Glass 3D Shapes -->
+
+        <!-- Large 3D Glass Cube -->
+        <div class="floating-glass shape-cube parallax-shape" data-speed="0.035">
+            <div class="glass-cube">
+                <div class="cube-face face-front"></div>
+                <div class="cube-face face-back"></div>
+                <div class="cube-face face-right"></div>
+                <div class="cube-face face-left"></div>
+                <div class="cube-face face-top"></div>
+                <div class="cube-face face-bottom"></div>
+            </div>
+        </div>
+
+        <!-- Small 3D Glass Cube -->
+        <div class="floating-glass shape-cube-2 parallax-shape" data-speed="-0.04">
+            <div class="glass-cube cube-small">
+                <div class="cube-face face-front"></div>
+                <div class="cube-face face-back"></div>
+                <div class="cube-face face-right"></div>
+                <div class="cube-face face-left"></div>
+                <div class="cube-face face-top"></div>
+                <div class="cube-face face-bottom"></div>
+            </div>
+        </div>
+
+        <!-- Extra Small 3D Glass Cube -->
+        <div class="floating-glass shape-cube-3 parallax-shape" data-speed="0.055">
+            <div class="glass-cube cube-xsmall">
+                <div class="cube-face face-front"></div>
+                <div class="cube-face face-back"></div>
+                <div class="cube-face face-right"></div>
+                <div class="cube-face face-left"></div>
+                <div class="cube-face face-top"></div>
+                <div class="cube-face face-bottom"></div>
+            </div>
+        </div>
+
+        <!-- 3D Glass Crystal Prism -->
+        <div class="floating-glass shape-prism parallax-shape" data-speed="-0.02">
+            <div class="glass-prism">
+                <div class="prism-face prism-front"></div>
+                <div class="prism-face prism-back"></div>
+                <div class="prism-face prism-right"></div>
+                <div class="prism-face prism-left"></div>
+                <div class="prism-face prism-top"></div>
+                <div class="prism-face prism-bottom"></div>
+            </div>
+        </div>
+
+        <!-- Floating Glass SVG Ring -->
+        <div class="floating-glass shape-ring parallax-shape" data-speed="-0.025">
+            <div class="glass-ring rotate-slow">
+                <svg viewBox="0 0 100 100" width="130" height="130">
+                    <circle cx="50" cy="50" r="35" fill="none" class="glass-svg-fill" stroke-width="12" />
+                    <circle cx="50" cy="50" r="35" fill="none" class="glass-svg-stroke" stroke-width="1.5" />
+                </svg>
+            </div>
+        </div>
+
+        <!-- Floating Glass SVG Disk -->
+        <div class="floating-glass shape-disk parallax-shape" data-speed="0.045">
+            <div class="glass-disk float-slow">
+                <svg viewBox="0 0 100 100" width="100" height="100">
+                    <circle cx="50" cy="50" r="40" class="glass-svg-bg" stroke-width="1.5" />
+                    <line x1="10" y1="50" x2="90" y2="50" class="glass-svg-line" stroke-width="1" />
+                    <line x1="50" y1="10" x2="50" y2="90" class="glass-svg-line" stroke-width="1" />
+                </svg>
+            </div>
+        </div>
+    </div>
+    <!-- END: Backdrop & Floating Glass Elements -->
+
+    <!-- ===================================================================
+         3.2 CURTAIN LOADER
+         =================================================================== -->
+    <!-- START: Screen Loader Curtain -->
+    <div id="loader">
+        <div class="loader-name">Om Kava<span style="color:var(--accent)">.</span></div>
+        <div class="loader-line" id="loader-line"></div>
+        <div class="loader-counter" id="loader-counter">0%</div>
+    </div>
+    <!-- END: Screen Loader Curtain -->
+
+    <!-- ===================================================================
+         3.3 MOBILE NAVIGATION MENU OVERLAY
+         =================================================================== -->
+    <!-- START: Mobile Menu Overlay -->
+    <div class="mobile-nav" id="mobile-nav" role="dialog" aria-modal="true" aria-label="Navigation menu">
+        <button class="mobile-close" id="mobile-close" aria-label="Close navigation">✕</button>
+        <a href="#about" onclick="closeMobNav()">About</a>
+        <a href="#education" onclick="closeMobNav()">Education</a>
+        <a href="#experience" onclick="closeMobNav()">Experience</a>
+        <a href="#skills" onclick="closeMobNav()">Skills</a>
+        <a href="#projects" onclick="closeMobNav()">Projects</a>
+        <a href="#certifications" onclick="closeMobNav()">Certifications</a>
+        <a href="#contact" onclick="closeMobNav()">Contact</a>
+    </div>
+    <!-- END: Mobile Menu Overlay -->
+
+    <!-- ===================================================================
+         3.4 DESKTOP NAVIGATION BAR
+         =================================================================== -->
+    <!-- START: Sticky Header Navbar -->
+    <nav id="nav" role="navigation" aria-label="Primary navigation">
+        <div class="container">
+            <div class="nav-inner">
+                <!-- Branding Logo -->
+                <a href="#hero" class="nav-logo">Om Kava<span>.</span></a>
+
+                <!-- Main Desktop Navigation Menu Links -->
+                <ul class="nav-links" role="list">
+                    <li><a href="#about" id="nl-about">About</a></li>
+                    <li><a href="#education" id="nl-education">Education</a></li>
+                    <li><a href="#experience" id="nl-experience">Experience</a></li>
+                    <li><a href="#skills" id="nl-skills">Skills</a></li>
+                    <li><a href="#projects" id="nl-projects">Projects</a></li>
+                    <li><a href="#certifications" id="nl-certifications">Certifications</a></li>
+                    <li><a href="#contact" id="nl-contact">Contact</a></li>
+                </ul>
+
+                <!-- Navbar Right-side Call To Action & Mobile Hamburger burger button -->
+                <div style="display:flex;align-items:center;gap:14px;">
+                    <a href="#contact" class="nav-cta" id="nav-hire">Contact me</a>
+                    <button class="nav-toggle" id="nav-toggle" aria-label="Open navigation">
+                        <span></span><span></span><span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- END: Sticky Header Navbar -->
+
+    <!-- ===================================================================
+         3.5 SECTION: HERO
+         =================================================================== -->
+    <!-- START: Hero Header Intro -->
+    <section id="hero" aria-label="Hero introduction">
+        <div class="hero-bg-text" aria-hidden="true">DEVELOPER</div>
+
+        <div class="container">
+            <div class="hero-grid">
+
+                <!-- Left Column (Text introductions & Call to Actions) -->
+                <!-- START: Hero Content Column Left -->
+                <div class="hero-left">
+                    <!-- Location Status Badge -->
+                    <div class="hero-badge reveal d1">
+                        <div class="badge-dot"></div>
+                        Ahmedabad, Gujarat, India
+                    </div>
+
+                    <!-- Main Developer Title -->
+                    <h1 class="hero-title reveal d2">
+                        OM KAVA
+                    </h1>
+                    <div class="hero-subtitle reveal d2">
+                        Python Developer &amp; Software Developer Student
+                    </div>
+
+                    <!-- Quick Contact Pills -->
+                    <div class="hero-contact-row reveal d2">
+                        <!-- Email Pill link -->
+                        <a href="mailto:omkava805@gmail.com" class="hero-contact-pill" id="hero-email">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
+                                </path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                            omkava805@gmail.com
+                        </a>
+                        <!-- Phone Pill link -->
+                        <a href="tel:+917600689899" class="hero-contact-pill" id="hero-phone">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.1-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                                </path>
+                            </svg>
+                            +91 7600689899
+                        </a>
+                        <!-- LinkedIn Profile Circle button -->
+                        <a href="https://linkedin.com/in/omkava" target="_blank" rel="noopener" class="hero-social-btn"
+                            id="hero-linkedin" aria-label="LinkedIn Profile">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z">
+                                </path>
+                                <rect x="2" y="9" width="4" height="12"></rect>
+                                <circle cx="4" cy="4" r="2"></circle>
+                            </svg>
+                        </a>
+                        <!-- GitHub Profile Circle button -->
+                        <a href="https://github.com/om-kava" target="_blank" rel="noopener" class="hero-social-btn"
+                            id="hero-github" aria-label="GitHub Profile">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
+                                </path>
+                            </svg>
+                        </a>
+                    </div>
+
+                    <!-- Bio introduction paragraph -->
+                    <p class="hero-desc reveal d3">
+                        MCA student with a strong foundation in Python, Django, SQL, and backend development. I enjoy
+                        building scalable web applications, solving real-world problems through code, and continuously
+                        improving my software development skills through projects and hands-on experience.
+                    </p>
+
+                    <!-- Main buttons for CTA navigation -->
+                    <div class="hero-actions reveal d4">
+                        <a href="#projects" class="btn-primary" id="hero-cta-work">
+                            View my work
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                                <path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.5"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </a>
+                        <a href="#contact" class="btn-secondary" id="hero-cta-contact">
+                            Get in touch
+                            <span class="btn-arrow">↗</span>
+                        </a>
+                    </div>
+                </div>
+                <!-- END: Hero Content Column Left -->
+
+                <!-- Right Column (Avatar photo, floating labels, counters) -->
+                <!-- START: Hero Visuals Column Right -->
+                <div class="hero-right reveal-scale d2">
+                    <!-- Photo panel wrapper with dynamic float tags -->
+                    <div class="hero-photo-wrap">
+                        <div class="hero-photo">
+                            <img src="profile.png" alt="Om Kava"
+                                style="width: 100%; height: 100%; object-fit: cover;" />
+                        </div>
+                        <div class="hero-blob"></div>
+
+                        <!-- Floating Tag 1 (Role Description) -->
+                        <div class="hero-float-tag hft-1">
+                            <div class="float-label">Education</div>
+                            <div class="float-val">MCA Student</div>
+                        </div>
+
+                        <!-- Floating Tag 2 (Base Location Country) -->
+                        <div class="hero-float-tag hft-2">
+                            <div class="float-label">Location</div>
+                            <div class="float-val">Gujarat, IN </div>
+                        </div>
+                    </div>
+
+                    <!-- Counters list block animated by JS on landing curtain raise -->
+                    <div class="hero-stats">
+                        <div class="hero-stat">
+                            <div class="stat-num" id="cnt-exp">0</div>
+                            <div class="stat-lbl">Internships</div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="stat-num" id="cnt-proj">0</div>
+                            <div class="stat-lbl">Projects</div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="stat-num" id="cnt-clients">0</div>
+                            <div class="stat-lbl">Certifications</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- END: Hero Visuals Column Right -->
+
+            </div>
+        </div>
+
+        <!-- Animated Mouse scroll indicator guide -->
+        <div class="scroll-indicator" aria-hidden="true">
+            <div class="scroll-mouse"></div>
+            <span>Scroll</span>
+        </div>
+    </section>
+    <!-- END: Hero Header Intro -->
+
+    <!-- ===================================================================
+         3.6 SECTION: INFINITE MARQUEE STRIP
+         =================================================================== -->
+    <!-- START: Infinite Marquee Strip -->
+    <div class="marquee-container" aria-hidden="true">
+        <div class="marquee-wrap">
+            <div class="marquee-track">
+                <div class="marquee-item"><span class="m-star">✦</span>Python</div>
+                <div class="marquee-item"><span class="m-star">✦</span>Web Development</div>
+                <div class="marquee-item"><span class="m-star">✦</span>Generative AI</div>
+                <div class="marquee-item"><span class="m-star">✦</span>Machine Learning</div>
+                <div class="marquee-item"><span class="m-star">✦</span>PyTorch</div>
+                <div class="marquee-item"><span class="m-star">✦</span>OpenCV &amp; CVAT</div>
+                <div class="marquee-item"><span class="m-star">✦</span>MySQL &amp; MongoDB</div>
+                <div class="marquee-item"><span class="m-star">✦</span>Git &amp; GitHub</div>
+                <div class="marquee-item"><span class="m-star">✦</span>Python</div>
+                <div class="marquee-item"><span class="m-star">✦</span>Web Development</div>
+                <div class="marquee-item"><span class="m-star">✦</span>Generative AI</div>
+                <div class="marquee-item"><span class="m-star">✦</span>Machine Learning</div>
+                <div class="marquee-item"><span class="m-star">✦</span>PyTorch</div>
+                <div class="marquee-item"><span class="m-star">✦</span>OpenCV &amp; CVAT</div>
+                <div class="marquee-item"><span class="m-star">✦</span>MySQL &amp; MongoDB</div>
+                <div class="marquee-item"><span class="m-star">✦</span>Git &amp; GitHub</div>
+            </div>
+        </div>
+    </div>
+    <!-- END: Infinite Marquee Strip -->
+
+    <!-- ===================================================================
+         3.7 SECTION: ABOUT ME
+         =================================================================== -->
+    <!-- START: Section About me -->
+    <section id="about" aria-label="About me">
+        <div class="container">
+            <div class="about-grid">
+
+                <!-- Left column visual info module inside about grid -->
+                <!-- START: About Visual Card Left -->
+                <div class="about-card-wrap reveal-scale">
+                    <div class="about-card">
+                        <!-- Card Avatar header details -->
+                        <div class="a-av-row">
+                            <div class="a-av"
+                                style="overflow: hidden; display: flex; align-items: center; justify-content: center;">
+                                <img src="profile.png" alt="Om Kava"
+                                    style="width: 100%; height: 100%; object-fit: cover;" />
+                            </div>
+                            <div>
+                                <div class="a-av-name">Om Kava</div>
+                                <div class="a-av-role"> Python Developer &amp; Software Developer Student</div>
+                            </div>
+                        </div>
+
+                        <!-- Core personal motto quote -->
+                        <p class="a-quote">"Focusing on improving skills, writing clean code, and gaining real-world
+                            experience."</p>
+
+                        <!-- Technologies chips stack -->
+                        <div class="a-chips">
+                            <span class="a-chip">Python</span>
+                            <span class="a-chip">Django</span>
+                            <span class="a-chip">REST APIs</span>
+                            <span class="a-chip">MySQL</span>
+                            <span class="a-chip">SQL</span>
+                            <span class="a-chip">HTML</span>
+                            <span class="a-chip">CSS</span>
+                            <span class="a-chip">JavaScript</span>
+                            <span class="a-chip">PHP</span>
+                            <span class="a-chip">Git</span>
+                            <span class="a-chip">GitHub</span>
+                            <span class="a-chip">CVAT</span>
+                        </div>
+                    </div>
+
+                    <!-- Floating Availability Tag overlay -->
+                    <div class="a-float a-float-1">
+                        <div class="a-fl-label">Current status</div>
+                        <div class="a-fl-val" style="color:#22c55e;">● Available for Work</div>
+                    </div>
+
+                    <!-- Floating Location Tag overlay -->
+                    <div class="a-float a-float-2">
+                        <div class="a-fl-label">Based in</div>
+                        <div class="a-fl-val">Navsari, India 🇮🇳</div>
+                    </div>
+                </div>
+                <!-- END: About Visual Card Left -->
+
+                <!-- Right column text profile description details -->
+                <!-- START: About Content Column Right -->
+                <div class="about-text">
+                    <p class="section-eyebrow reveal">About me</p>
+
+                    <h2 class="section-heading reveal d1">Building <em>Reliable Backend Solutions</em></h2>
+
+                    <p class="about-body reveal d2">
+                        I'm an MCA student with a strong foundation in <strong>Python, Django, SQL, and backend
+                            development</strong>. I enjoy building web applications that solve practical problems while
+                        continuously strengthening my software engineering and problem-solving skills through hands-on
+                        projects.
+                    </p>
+
+                    <p class="about-body reveal d3">
+                        During my internship at <strong>CASS AIOT</strong>, I contributed to a computer vision project
+                        by preparing datasets and annotating over <strong>5,000 product images using CVAT</strong> for
+                        object detection model development. I'm currently focused on building scalable backend
+                        applications and continuously expanding my expertise in modern backend technologies.
+                    </p>
+                    <!-- Skill Metric percentage lines -->
+                    <div class="skills-grid reveal d4" id="skills-section">
+                        <!-- Metric item 1 -->
+                        <div class="sk-item">
+                            <div class="sk-label">Python <span>90%</span></div>
+                            <div class="sk-bar">
+                                <div class="sk-fill" data-w="90"></div>
+                            </div>
+                        </div>
+                        <!-- Metric item 2 -->
+                        <div class="sk-item">
+                            <div class="sk-label">Django & Backend Development<span>80%</span></div>
+                            <div class="sk-bar">
+                                <div class="sk-fill" data-w="80"></div>
+                            </div>
+                        </div>
+                        <!-- Metric item 3 -->
+                        <div class="sk-item">
+                            <div class="sk-label">MySQL &amp; SQL <span>85%</span></div>
+                            <div class="sk-bar">
+                                <div class="sk-fill" data-w="85"></div>
+                            </div>
+                        </div>
+                        <!-- Metric item 4 -->
+                        <div class="sk-item">
+                            <div class="sk-label">REST APIs<span>70%</span></div>
+                            <div class="sk-bar">
+                                <div class="sk-fill" data-w="70"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- END: About Content Column Right -->
+
+            </div>
+        </div>
+    </section>
+    <!-- END: Section About me -->
+
+    <!-- ===================================================================
+         3.8 SECTION: EDUCATION
+         =================================================================== -->
+    <!-- START: Section Education -->
+    <section id="education" aria-label="Education background">
+        <div class="container">
+            <p class="section-eyebrow reveal">Academic background</p>
+            <h2 class="section-heading reveal d1">My <em>Education</em></h2>
+
+            <!-- Education Cards Grid -->
+            <div class="edu-grid">
+
+                <!-- GLS MCA Card -->
+                <!-- START: Education Card GLS MCA -->
+                <div class="edu-card reveal d1">
+                    <div class="edu-card-header">
+                        <div style="display: flex; gap: 8px;">
+                            <div class="edu-badge-tag active">Active</div>
+                            <div class="edu-badge-tag grade">Sem 2 : 8.81 CGPA</div>
+                        </div>
+                        <div class="edu-icon">🎓</div>
+                    </div>
+                    <div class="edu-period">August 2025 — Present</div>
+                    <h3 class="edu-degree">Master of Computer Applications (MCA)</h3>
+                    <div class="edu-school">GLS University, Ahmedabad</div>
+
+                    <p class="edu-desc">
+                        Building a strong foundation in Python, Django, backend development, database management, and
+                        software engineering through practical coursework, real-world projects, and hands-on learning.
+                    </p>
+
+                    <div class="edu-focus-title">Core Focus Areas</div>
+
+                    <div class="edu-focus-tags">
+                        <span class="edu-focus-tag">Python</span>
+                        <span class="edu-focus-tag">Django</span>
+                        <span class="edu-focus-tag">Backend Development</span>
+                        <span class="edu-focus-tag">Database Management</span>
+                        <span class="edu-focus-tag">Software Engineering</span>
+                    </div>
+                </div>
+                <!-- END: Education Card GLS MCA -->
+
+                <!-- VNSGU BCA Card -->
+                <!-- START: Education Card SS Agrawal BCA -->
+                <div class="edu-card reveal d2">
+                    <div class="edu-card-header">
+                        <div class="edu-badge-tag grade">CGPA: 7.74</div>
+                        <div class="edu-icon">🏫</div>
+                    </div>
+                    <div class="edu-period">July 2022 — February 2025</div>
+                    <h3 class="edu-degree">Bachelor of Computer Applications (BCA)</h3>
+                    <div class="edu-school">SS Agrawal College (VNSGU), Navsari</div>
+
+                    <p class="edu-desc">
+                        Graduated with a CGPA of <strong>7.74</strong>. Built a solid foundation in programming, web
+                        development, database management, and software development through academic coursework and
+                        hands-on projects.
+                    </p>
+
+                    <div class="edu-focus-title">Core Focus Areas</div>
+
+                    <div class="edu-focus-tags">
+                        <span class="edu-focus-tag">Python</span>
+                        <span class="edu-focus-tag">Web Development</span>
+                        <span class="edu-focus-tag">Database Management</span>
+                        <span class="edu-focus-tag">OOP</span>
+                        <span class="edu-focus-tag">Data Structures</span>
+                    </div>
+                </div>
+                <!-- END: Education Card SS Agrawal BCA -->
+
+            </div>
+        </div>
+    </section>
+    <!-- END: Section Education -->
+
+    <!-- ===================================================================
+         3.9 SECTION: WORK EXPERIENCE
+         =================================================================== -->
+    <!-- START: Section Work Experience -->
+    <section id="experience" aria-label="Work experience">
+        <div class="container">
+            <p class="section-eyebrow reveal">Professional history</p>
+            <h2 class="section-heading reveal d1">Work <em>Experience</em></h2>
+
+            <!-- Experience list wrapper -->
+            <div class="exp-single-container reveal d2">
+                <!-- QSkill Python Intern Card -->
+                <!-- START: Experience Card QSkill -->
+                <div class="exp-card">
+                    <div class="exp-tag">Internship</div>
+                    <h3 class="exp-role-title">Python Development Intern</h3>
+                    <div class="exp-company-location">QSkill · Remote</div>
+                    <div class="exp-time-period">January 2026 — February 2026</div>
+
+                    <ul class="exp-points">
+                        <li class="exp-point">Strengthened Python programming fundamentals through hands-on coding
+                            assignments and practical development tasks.</li>
+                        <li class="exp-point">Solved logic-based programming challenges to improve problem-solving and
+                            analytical thinking.</li>
+                        <li class="exp-point">Worked with Python development workflows while gaining practical exposure
+                            to backend programming concepts.</li>
+                        <li class="exp-point">Successfully completed the internship and received a Letter of
+                            Recommendation for consistent performance.</li>
+                    </ul>
+                </div>
+                <!-- END: Experience Card QSkill -->
+
+                <!-- Computer Vision Internship card -->
+                <!-- START: Experience Card Computer Vision -->
+                <div class="exp-card">
+                    <div class="exp-tag">Internship</div>
+                    <h3 class="exp-role-title">Computer Vision Intern</h3>
+                    <div class="exp-company-location">CASS AIOT · Navsari, Gujarat (Hybrid)</div>
+                    <div class="exp-time-period">January 2025 — June 2025</div>
+
+                    <ul class="exp-points">
+                        <li class="exp-point">Prepared and organized image datasets for a dairy product recognition
+                            project.</li>
+                        <li class="exp-point">Categorized product images to create structured training datasets for
+                            object detection.</li>
+                        <li class="exp-point">Annotated over <strong>5,000</strong> product images using CVAT, ensuring
+                            accurate and consistent object labeling.</li>
+                        <li class="exp-point">Performed quality checks on annotations and collaborated with the AI team
+                            to support dataset preparation for computer vision model development.</li>
+                    </ul>
+                    <!-- END: Experience Card Computer Vision -->
+                </div>
+            </div>
+    </section>
+    <!-- END: Section Work Experience -->
+
+    <!-- ===================================================================
+         3.10 SECTION: TECHNICAL SKILLS
+         =================================================================== -->
+    <!-- START: Section Technical Skills -->
+    <section id="skills" aria-label="Technical skills">
+        <div class="container">
+            <p class="section-eyebrow reveal">Expertise</p>
+            <h2 class="section-heading reveal d1">Technical <em>Skills</em></h2>
+
+            <!-- Skills Categories Grid -->
+            <div class="skills-category-grid">
+
+                <!-- Category Card: Languages & AI -->
+                <!-- START: Skill Card Programming -->
+                <div class="skill-cat-card reveal d1">
+                    <h3 class="skill-cat-title"><span>💻</span> Programming</h3>
+                    <div class="skill-list">
+                        <div class="skill-item-tag"><span class="skill-dot"></span>Python</div>
+                        <div class="skill-item-tag"><span class="skill-dot"></span>JavaScript</div>
+                        <div class="skill-item-tag"><span class="skill-dot"></span>PHP</div>
+                        <div class="skill-item-tag"><span class="skill-dot"></span>HTML</div>
+                        <div class="skill-item-tag"><span class="skill-dot"></span>CSS</div>
+                    </div>
+                </div>
+                <!-- END: Skill Card Languages & AI -->
+
+                <!-- Category Card: Tools & Platforms -->
+                <!-- START: Skill Card Tools & Platforms -->
+                <div class="skill-cat-card reveal d2">
+                    <h3 class="skill-cat-title"><span>🛠️</span> Tools &amp; Technologies</h3>
+                    <div class="skill-list">
+                        <div class="skill-item-tag"><span class="skill-dot"></span>Git</div>
+                        <div class="skill-item-tag"><span class="skill-dot"></span>GitHub</div>
+                        <div class="skill-item-tag"><span class="skill-dot"></span>VS Code</div>
+                        <div class="skill-item-tag"><span class="skill-dot"></span>CVAT</div>
+                        <div class="skill-item-tag"><span class="skill-dot"></span>MySQL</div>
+                    </div>
+                </div>
+                <!-- END: Skill Card Tools & Platforms -->
+
+                <!-- Category Card: Databases & Systems -->
+                <!-- START: Skill Card Databases & Systems -->
+                <div class="skill-cat-card reveal d3">
+                    <h3 class="skill-cat-title"><span>💾</span> Backend &amp; Databases</h3>
+                    <div class="skill-list">
+                        <div class="skill-item-tag"><span class="skill-dot"></span>Django</div>
+                        <div class="skill-item-tag"><span class="skill-dot"></span>REST APIs</div>
+                        <div class="skill-item-tag"><span class="skill-dot"></span>MySQL</div>
+                        <div class="skill-item-tag"><span class="skill-dot"></span>SQL</div>
+                    </div>
+                </div>
+                <!-- END: Skill Card Databases & Systems -->
+
+            </div>
+        </div>
+    </section>
+    <!-- END: Section Technical Skills -->
+
+    <!-- ===================================================================
+         3.11 SECTION: SELECTED PROJECTS
+         =================================================================== -->
+    <!-- START: Section Selected Projects -->
+    <section id="projects" aria-label="Selected work">
+        <div class="container">
+            <div class="work-header">
+                <div>
+                    <p class="section-eyebrow reveal">Selected Work</p>
+                    <h2 class="section-heading reveal d1">Projects that <em>solve problems</em></h2>
+                </div>
+                <p class="work-count reveal d2">( 02 Projects )</p>
+            </div>
+
+            <!-- Projects listing vertical layout -->
+            <div class="projects-grid">
+
+                <!-- Card 1 — Movie Review System -->
+                <!-- START: Project Card 1 (Movie Review) -->
+                <article class="project-card large reveal">
+                    <!-- Image and tech stack visual preview column -->
+                    <div class="project-thumb">
+                        <div class="thumb-inner t-movie"
+                            style="background: linear-gradient(135deg, #1f1f2e, #0f0f15); display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px; padding: 24px; color: #fff; width: 100%; height: 100%;">
+                            <div style="font-size: 3.5rem; filter: drop-shadow(0 0 12px rgba(255, 56, 100, 0.45));">🎬
+                            </div>
+                            <div style="font-weight: 800; font-size: 1.5rem; letter-spacing: -0.02em; color: #fff;">
+                                Movie Review System</div>
+                            <div style="display: flex; gap: 4px; color: #ffaa40; font-size: 1.2rem;">
+                                <span>★</span><span>★</span><span>★</span><span>★</span><span
+                                    style="opacity: 0.3;">★</span>
+                            </div>
+                            <div
+                                style="font-size: 0.72rem; opacity: 0.6; background: rgba(255,255,255,0.08); padding: 4px 12px; border-radius: 100px; color: #fff;">
+                                Django + MySQL + Bootstrap</div>
+                        </div>
+                    </div>
+                    <!-- Detailed description & links info column -->
+                    <div class="project-info">
+                        <div class="p-num">01</div>
+                        <h3 class="p-title">Movie Review System — Responsive Web Application</h3>
+                        <p class="p-desc">Developed a responsive movie review website with an interactive user
+                            interface. Implemented user-based star ratings, live review submission, dynamic movie
+                            listings, and search and filter functionalities to enhance content accessibility.</p>
+                        <div class="p-tags">
+                            <span class="ptag">HTML</span>
+                            <span class="ptag">CSS</span>
+                            <span class="ptag">JavaScript</span>
+                            <span class="ptag">Django</span>
+                            <span class="ptag">MySQL</span>
+                            <span class="ptag">Git</span>
+                        </div>
+                        <a href="https://github.com/jordn2005/movie_review_system" target="_blank" rel="noopener"
+                            class="p-link" id="proj-1-link">View Repository <span class="p-link-arr">↗</span></a>
+                    </div>
+                </article>
+                <!-- END: Project Card 1 (Movie Review) -->
+
+                <!-- Card 2 — Tours & Travels Booking Portal -->
+                <!-- START: Project Card 2 (Tours & Travels) -->
+                <article class="project-card large reveal">
+                    <!-- Image and tech stack visual preview column -->
+                    <div class="project-thumb">
+                        <div class="thumb-inner t-travel"
+                            style="background: linear-gradient(135deg, #0e1e24, #1b2d35); display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px; padding: 24px; color: #fff; width: 100%; height: 100%;">
+                            <div style="font-size: 3.5rem; filter: drop-shadow(0 0 12px rgba(0, 188, 212, 0.45));">✈️
+                            </div>
+                            <div style="font-weight: 800; font-size: 1.5rem; letter-spacing: -0.02em; color: #fff;">
+                                Tours &amp; Travels Portal</div>
+                            <div
+                                style="font-size: 0.72rem; color: #00bcd4; font-weight: 700; letter-spacing: 0.05em; background: rgba(0, 188, 212, 0.12); padding: 4px 12px; border-radius: 100px; color: #fff;">
+                                Full-Stack Booking Portal</div>
+                        </div>
+                    </div>
+                    <!-- Detailed description & links info column -->
+                    <div class="project-info">
+                        <div class="p-num">02</div>
+                        <h3 class="p-title">Tours and Travels Portal — Travel Booking &amp; Management</h3>
+                        <p class="p-desc">Built a full-stack tours and travels portal featuring real-time tour booking
+                            features. Implemented a secure login system, comprehensive tour package management
+                            dashboard, and responsive front-end design, maintaining version control with Git.</p>
+                        <div class="p-tags">
+                            <span class="ptag">HTML</span>
+                            <span class="ptag">CSS</span>
+                            <span class="ptag">PHP</span>
+                            <span class="ptag">MySQL</span>
+                            <span class="ptag">JavaScript</span>
+                            <span class="ptag">Git</span>
+                        </div>
+                        <a href="https://github.com/jordn2005/tours-and-travels-portal" target="_blank" rel="noopener"
+                            class="p-link" id="proj-2-link">View Repository <span class="p-link-arr">↗</span></a>
+                    </div>
+                </article>
+                <!-- END: Project Card 2 (Tours & Travels) -->
+
+            </div>
+        </div>
+    </section>
+    <!-- END: Section Selected Projects -->
+
+    <!-- ===================================================================
+         3.12 SECTION: CERTIFICATIONS
+         =================================================================== -->
+    <!-- START: Section Certifications -->
+    <section id="certifications" aria-label="Certifications">
+        <div class="container">
+            <p class="section-eyebrow reveal">Credentials</p>
+            <h2 class="section-heading reveal d1">Certifications &amp; <em>Simulations</em></h2>
+
+            <!-- Certifications Cards Grid -->
+            <div class="certs-grid">
+
+                <!-- Certification 1 -->
+                <a href="https://drive.google.com/file/d/1ZmmKfRADnYV25DTcv6V5Xj6AltUcucjZ/view?usp=sharing"
+                    target="_blank" class="cert-card reveal d1">
+                    <div>
+                        <div class="cert-badge">Job Simulation</div>
+                        <h3 class="cert-title">AWS Solutions Architecture Job Simulation</h3>
+                    </div>
+                    <div class="cert-issuer">Forage</div>
+                </a>
+
+                <!-- Certification 2 -->
+                <a href="https://drive.google.com/file/d/12xVPvp_s5A1gSHPMsWz7pS-4nlfesDra/view?usp=sharing"
+                    target="_blank" class="cert-card reveal d2">
+                    <div>
+                        <div class="cert-badge">Job Simulation</div>
+                        <h3 class="cert-title">J.P. Morgan Software Engineering Job Simulation</h3>
+                    </div>
+                    <div class="cert-issuer">Forage</div>
+                </a>
+
+                <!-- Certification 3 -->
+                <a href="https://drive.google.com/file/d/1QhjMvs57tFsmqM-bBgbu7NQtsYIVLp8X/view?usp=sharing"
+                    target="_blank" class="cert-card reveal d3">
+                    <div>
+                        <div class="cert-badge">AWS Training</div>
+                        <h3 class="cert-title">Generative AI in Action: Real-World Use Cases</h3>
+                    </div>
+                    <div class="cert-issuer">AWS Training &amp; Certification</div>
+                </a>
+
+                <!-- Certification 4 -->
+                <a href="https://drive.google.com/file/d/1nIgOs0JLuDwFl0cUsiUp1_ganKJ4Dpjr/view?usp=sharing"
+                    target="_blank" class="cert-card reveal d4">
+                    <div>
+                        <div class="cert-badge">Job Simulation</div>
+                        <h3 class="cert-title">Tata GenAI Powered Data Analytics Job Simulation</h3>
+                    </div>
+                    <div class="cert-issuer">Forage</div>
+                </a>
+
+                <!-- Certification 5 -->
+                <a href="https://drive.google.com/file/d/1DWXvNaRnCPWKj1lFX_YwfDuxDO4yiKf9/view?usp=sharing"
+                    target="_blank" class="cert-card reveal d5">
+                    <div>
+                        <div class="cert-badge">Job Simulation</div>
+                        <h3 class="cert-title">BCG GenAI Job Simulation</h3>
+                    </div>
+                    <div class="cert-issuer">Forage</div>
+                </a>
+
+            </div>
+        </div>
+    </section>
+    <!-- END: Section Certifications -->
+
+    <!-- ===================================================================
+         3.13 SECTION: CONTACT
+         =================================================================== -->
+    <!-- START: Section Contact -->
+    <section id="contact" aria-label="Contact">
+        <div class="container">
+            <p class="section-eyebrow reveal">Let's connect</p>
+            <h2 class="section-heading reveal d1">Start a conversation<br />or <em>hire me</em></h2>
+
+            <div class="contact-grid">
+
+                <!-- Left column quick contact cards and social anchors -->
+                <!-- START: Contact Information Panel Left -->
+                <div class="reveal d2" style="display: flex; flex-direction: column; justify-content: center;">
+                    <p
+                        style="font-size:1.05rem;color:var(--ink-muted);line-height:1.8;max-width:390px;margin-bottom:36px;">
+                        I am always open to internships, full-time roles, and development opportunities. Let's build
+                        something exceptional together!
+                    </p>
+
+                    <!-- Email Card Info component -->
+                    <div class="c-info-card">
+                        <div class="c-info-icon">✉️</div>
+                        <div>
+                            <div class="c-info-label">Email Me</div>
+                            <a href="mailto:omkava805@gmail.com" class="c-info-link"
+                                id="contact-email">omkava805@gmail.com</a>
+                        </div>
+                    </div>
+
+                    <!-- Phone Card Info component -->
+                    <div class="c-info-card">
+                        <div class="c-info-icon">📞</div>
+                        <div>
+                            <div class="c-info-label">Call Me</div>
+                            <a href="tel:+917600689899" class="c-info-link" id="contact-phone">+91 7600689899</a>
+                        </div>
+                    </div>
+
+                    <!-- Social Network anchors row -->
+                    <div class="social-row" style="margin-top: 16px;">
+                        <a href="https://github.com/om-kava" target="_blank" rel="noopener" class="soc-link"
+                            id="soc-github">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
+                                </path>
+                            </svg>
+                            GitHub
+                        </a>
+                        <a href="https://linkedin.com/in/omkava" target="_blank" rel="noopener" class="soc-link"
+                            id="soc-linkedin">
+                            <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+                                <rect x="1" y="1" width="11" height="11" rx="2" stroke="currentColor"
+                                    stroke-width="1.2" />
+                                <path d="M3.5 5.5v4M3.5 4v.5" stroke="currentColor" stroke-width="1.2"
+                                    stroke-linecap="round" />
+                                <path d="M6.5 9.5V7A1.5 1.5 0 019.5 7v2.5" stroke="currentColor" stroke-width="1.2"
+                                    stroke-linecap="round" />
+                            </svg>
+                            LinkedIn
+                        </a>
+                    </div>
+                </div>
+                <!-- END: Contact Information Panel Left -->
+
+                <!-- Right column email submission form -->
+                <!-- START: Contact Form Column Right -->
+                <form class="contact-form reveal d3" id="contact-form" novalidate>
+                    <div>
+                        <label class="f-label" for="f-name">Your name</label>
+                        <input class="f-input" type="text" id="f-name" name="name" placeholder="Alex Johnson"
+                            autocomplete="name" required />
+                    </div>
+                    <div>
+                        <label class="f-label" for="f-email">Email address</label>
+                        <input class="f-input" type="email" id="f-email" name="email" placeholder="alex@company.com"
+                            autocomplete="email" required />
+                    </div>
+                    <div>
+                        <label class="f-label" for="f-msg">Your project</label>
+                        <textarea class="f-textarea" id="f-msg" name="message"
+                            placeholder="I'm interested in collaborating on..." required></textarea>
+                    </div>
+                    <button type="submit" class="f-submit" id="f-submit">
+                        Send message
+                        <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+                            <path d="M2 7.5h11M7.5 2l5.5 5.5-5.5 5.5" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                </form>
+                <!-- END: Contact Form Column Right -->
+
+            </div>
+        </div>
+    </section>
+    <!-- END: Section Contact -->
+
+    <!-- ===================================================================
+         3.14 FOOTER
+         =================================================================== -->
+    <!-- START: Main Footer Content -->
+    <footer role="contentinfo">
+        <div class="container">
+
+            <!-- Footer top row layout (Brand details & Nav categories link grids) -->
+            <div class="footer-top">
+                <!-- Branding column description -->
+                <div class="f-brand-col">
+                    <a href="#" class="f-logo">Om Kava<span>.</span></a>
+                    <p class="f-brand-desc">Designing and engineering advanced web applications, computer vision tools,
+                        and full-stack solutions.</p>
+                </div>
+
+                <!-- 3-column navigation categories -->
+                <div class="f-links-grid">
+                    <!-- Column 1 Explorer -->
+                    <div class="f-link-group">
+                        <h4 class="f-group-title">Explore</h4>
+                        <a href="#about">About</a>
+                        <a href="#education">Education</a>
+                        <a href="#experience">Experience</a>
+                        <a href="#skills">Skills</a>
+                    </div>
+                    <!-- Column 2 Portfolio -->
+                    <div class="f-link-group">
+                        <h4 class="f-group-title">Portfolio</h4>
+                        <a href="#projects">Projects</a>
+                        <a href="#certifications">Certifications</a>
+                    </div>
+                    <!-- Column 3 Connect anchors -->
+                    <div class="f-link-group">
+                        <h4 class="f-group-title">Connect</h4>
+                        <a href="https://github.com/jordn2005" target="_blank" rel="noopener">GitHub</a>
+                        <a href="https://linkedin.com/in/omkava" target="_blank" rel="noopener">LinkedIn</a>
+                        <a href="mailto:jordn2005@gmail.com">Email</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom footer (Copyrights & Credits strings) -->
+            <div class="footer-bottom">
+                <p class="f-copy">© 2026 Om Kava. All rights reserved.</p>
+                <p class="f-credit">Designed with excellence</p>
+            </div>
+
+        </div>
+    </footer>
+    <!-- END: Main Footer Content -->
+
+    <!-- ===================================================================
+         3.15 BACK TO TOP BUTTON
+         =================================================================== -->
+    <!-- START: Scroll back to top panel button -->
+    <button id="btt" aria-label="Back to top">↑</button>
+    <!-- END: Scroll back to top panel button -->
+
+    <script>
+        /* ==========================================================================
+           JAVASCRIPT FUNCTIONS SECTION INDEX
+           --------------------------------------------------------------------------
+           4.1  CURTAIN LOADER SYSTEM
+           4.2  STAT COUNTERS ANIMATION
+           4.3  NAVIGATION & SCROLL EVENTS
+           4.4  MOBILE MENU TOGGLE
+           4.5  INTERSECTION OBSERVERS (REVEAL ANIMATIONS & SKILL BARS)
+           4.6  DYNAMIC TEXT & ELEMENT PARALLAX
+           4.7  CURVED GLOW MOUSE TRACKING & GLASS PARALLAX
+           4.8  3D CARD TILT ON HOVER
+           4.9  ACTIVE SECTION NAVIGATION & BACKDROP SWITCHER
+           4.10 CONTACT FORM SUBMISSION
+           ========================================================================== */
+
+        /* ==========================================================================
+           4.1 CURTAIN LOADER SYSTEM
+           ========================================================================== */
+
+        /* DOM selectors for the loader overlay and progress track indicators */
+        const $loader = document.getElementById('loader');
+        const $line = document.getElementById('loader-line');
+        const $counter = document.getElementById('loader-counter');
+
+        /* Progress state variables */
+        let pct = 0;
+
+        /* Initial delay to trigger loader bar width transition animation */
+        setTimeout(() => $line.classList.add('active'), 80);
+
+        /* Interval timer ticking to simulate assets preloading progress indicators */
+        const tickLoader = setInterval(() => {
+            /* Randomly increment progress percentage values with variable steps for organic feel */
+            pct = Math.min(pct + Math.floor(Math.random() * 14) + 3, 100);
+            $counter.textContent = pct + '%';
+
+            /* Once reaching 100%, clear interval timer and execute curtain slide removal */
+            if (pct >= 100) {
+                clearInterval(tickLoader);
+
+                /* Step 1: Slide loader text elements upward out of viewport */
+                setTimeout(() => {
+                    document.querySelector('.loader-name').classList.add('out');
+                    $counter.classList.add('out');
+                    $line.style.opacity = '0';
+                }, 300);
+
+                /* Step 2: Slide the loader background curtain up to reveal page body and trigger hero metric counters */
+                setTimeout(() => {
+                    $loader.classList.add('hidden');
+                    runHeroCounters();
+                }, 750);
+            }
+        }, 55);
+
+        /* ==========================================================================
+           4.2 STAT COUNTERS ANIMATION
+           ========================================================================== */
+
+        /**
+         * Generic numerical incremental counter animation
+         * @param {HTMLElement} el - Target DOM node text container
+         * @param {number} target - Numerical final cap value
+         * @param {string} suffix - Text character appended to metric (e.g. +)
+         */
+        function countUp(el, target, suffix) {
+            let v = 0;
+            const step = target / 40; /* Divides animation duration into steps */
+
+            const t = setInterval(() => {
+                v = Math.min(v + step, target);
+                el.textContent = Math.floor(v) + suffix;
+
+                /* Terminate counter interval loop when target is met */
+                if (v >= target) clearInterval(t);
+            }, 38);
+        }
+
+        /**
+         * Starts the counter statistics animations when curtain loader is hidden
+         */
+        function runHeroCounters() {
+            countUp(document.getElementById('cnt-exp'), 2, '');
+            countUp(document.getElementById('cnt-proj'), 2, '+');
+            countUp(document.getElementById('cnt-clients'), 5, '');
+        }
+
+        /* ==========================================================================
+           4.3 NAVIGATION & SCROLL EVENTS
+           ========================================================================== */
+
+        /* DOM pointers to primary navigation panel and back-to-top button */
+        const $nav = document.getElementById('nav');
+        const $btt = document.getElementById('btt');
+
+        /* Window scroll event tracking class updates for styling updates and visibility states */
+        window.addEventListener('scroll', () => {
+            const y = window.scrollY;
+
+            /* Add backdrop class on scroll past 50px */
+            $nav.classList.toggle('scrolled', y > 50);
+
+            /* Make back-to-top button visible after scroll past 420px */
+            $btt.classList.toggle('show', y > 420);
+        }, { passive: true }); /* Passive flag improves performance on scroll listeners */
+
+        /* Scroll page back to top smoothly on click */
+        $btt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        /* ==========================================================================
+           4.4 MOBILE MENU TOGGLE
+           ========================================================================== */
+
+        /* DOM selectors for mobile overlay burger drawer menu and toggle components */
+        const $mobNav = document.getElementById('mobile-nav');
+        const $toggle = document.getElementById('nav-toggle');
+        const $mClose = document.getElementById('mobile-close');
+
+        /* Opens mobile menu overlay */
+        $toggle.addEventListener('click', () => { $mobNav.classList.add('open'); });
+
+        /* Closes mobile menu overlay on close button click */
+        $mClose.addEventListener('click', closeMobNav);
+
+        /* Helper function to clear menu active state */
+        function closeMobNav() { $mobNav.classList.remove('open'); }
+
+        /* ==========================================================================
+           4.5 INTERSECTION OBSERVERS (REVEAL ANIMATIONS & SKILL BARS)
+           ========================================================================== */
+
+        /* Query all revealable elements to run animations when scrolled into viewport */
+        const allReveal = document.querySelectorAll('.reveal,.reveal-left,.reveal-scale');
+
+        /* Observer checking for viewport intersections to slide / scale elements in */
+        const revealObs = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (!e.isIntersecting) return;
+
+                /* Add visible styling class which starts CSS transition reveals */
+                e.target.classList.add('visible');
+
+                /* Trigger inner child skill progress bar fills if matching container */
+                e.target.querySelectorAll('.sk-fill[data-w]').forEach(f => {
+                    setTimeout(() => f.style.width = f.dataset.w + '%', 250);
+                });
+            });
+        }, { threshold: 0.10, rootMargin: '0px 0px -40px 0px' });
+
+        /* Attach observer to each reveal target elements list */
+        allReveal.forEach(el => revealObs.observe(el));
+
+        /* Dedicated viewport tracker for skills-section to slide metrics independently */
+        const $skillsSection = document.getElementById('skills-section');
+        if ($skillsSection) {
+            const skObs = new IntersectionObserver(entries => {
+                entries.forEach(e => {
+                    if (!e.isIntersecting) return;
+
+                    /* Slide individual skill level fills */
+                    e.target.querySelectorAll('.sk-fill[data-w]').forEach(f => {
+                        setTimeout(() => f.style.width = f.dataset.w + '%', 350);
+                    });
+
+                    /* Terminate observer after initial animation completes */
+                    skObs.disconnect();
+                });
+            }, { threshold: 0.25 });
+            skObs.observe($skillsSection);
+        }
+
+        /* ==========================================================================
+           4.6 DYNAMIC TEXT & ELEMENT PARALLAX
+           ========================================================================== */
+
+        /* Big background HERO text moving vertically on scroll */
+        const $bgTxt = document.querySelector('.hero-bg-text');
+
+        window.addEventListener('scroll', () => {
+            if ($bgTxt) {
+                const offset = window.scrollY * 0.32;
+                $bgTxt.style.transform = `translate(-50%, calc(-50% + ${offset}px))`;
+            }
+        }, { passive: true });
+
+        /* ==========================================================================
+           4.7 CURVED GLOW MOUSE TRACKING & GLASS PARALLAX
+           ========================================================================== */
+
+        /* Pointer element for background glow spotlight matrix */
+        const $glow = document.getElementById('interactive-glow');
+
+        /* Mouse positions */
+        let mx = window.innerWidth / 2;
+        let my = window.innerHeight / 2;
+
+        /* Glow coordinates tracking mouse with damping */
+        let gx = mx;
+        let gy = my;
+
+        /* General mouse movement coordinates updater */
+        document.addEventListener('mousemove', e => {
+            mx = e.clientX;
+            my = e.clientY;
+
+            /* Parallax calculation offset values relative to center screen dimensions */
+            const cx = window.innerWidth / 2;
+            const cy = window.innerHeight / 2;
+            const dx = e.clientX - cx;
+            const dy = e.clientY - cy;
+
+            /* Slide glass shapes in background using custom speed metrics */
+            document.querySelectorAll('.parallax-shape').forEach(shape => {
+                const speed = parseFloat(shape.getAttribute('data-speed'));
+                const x = dx * speed;
+                const y = dy * speed;
+                shape.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+            });
+        });
+
+        /* Smooth glow pointer animation tracking loop with damped easing metrics */
+        function updateGlow() {
+            gx += (mx - gx) * 0.08;
+            gy += (my - gy) * 0.08;
+
+            if ($glow) {
+                $glow.style.left = `${gx}px`;
+                $glow.style.top = `${gy}px`;
+            }
+            requestAnimationFrame(updateGlow);
+        }
+        updateGlow();
+
+        /* ==========================================================================
+           4.8 3D CARD TILT ON HOVER
+           ========================================================================== */
+
+        /* Select cards to apply dynamic 3D tilting hover calculations */
+        document.querySelectorAll('.project-card,.cert-card,.edu-card,.exp-card,.skill-cat-card,.contact-form-wrap,.c-info-card,.about-card').forEach(card => {
+
+            /* Calculate relative mouse angles when hover occurs */
+            card.addEventListener('mousemove', e => {
+                const r = card.getBoundingClientRect();
+                const x = (e.clientX - r.left) / r.width - 0.5;
+                const y = (e.clientY - r.top) / r.height - 0.5;
+
+                /* Transform properties to shift tilt rotate ranges organically */
+                card.style.transform = `translateY(-8px) rotateY(${x * 5}deg) rotateX(${-y * 3}deg) scale(1.01)`;
+            });
+
+            /* Clear transformations when pointer leaves elements boundary */
+            card.style.transition = 'transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease';
+            card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+        });
+
+        /* ==========================================================================
+           4.9 ACTIVE SECTION NAVIGATION & BACKDROP SWITCHER
+           ========================================================================== */
+
+        /* Navigation items and page sections scroll tracker observer replacement */
+        const sections = document.querySelectorAll('section[id]');
+        const navAs = document.querySelectorAll('.nav-links a');
+
+        window.addEventListener('scroll', () => {
+            let cur = '';
+            const scrollPos = window.scrollY + window.innerHeight / 2;
+
+            /* Identify section currently intersecting midpoint threshold position */
+            sections.forEach(s => {
+                if (scrollPos >= s.offsetTop) {
+                    cur = s.id;
+                }
+            });
+
+            /* Edge case override: Highlight final section when reaching base footer */
+            if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 20) {
+                cur = sections[sections.length - 1].id;
+            }
+
+            /* Apply color state highlight rule matching current page location tag */
+            navAs.forEach(a => {
+                const isActive = a.getAttribute('href') === '#' + cur;
+                a.style.color = isActive ? 'var(--accent)' : '';
+            });
+
+            /* Set dynamic backdrop classes for shifting glow accent states */
+            const backdrop = document.querySelector('.global-backdrop');
+            if (backdrop) {
+                backdrop.className = 'global-backdrop' + (cur ? ' backdrop-' + cur : ' backdrop-hero');
+            }
+        }, { passive: true });
+
+        /* ==========================================================================
+           4.10 CONTACT FORM SUBMISSION
+           ========================================================================== */
+
+        /* Submission event handler for the contact form module */
+        document.getElementById('contact-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const btn = document.getElementById('f-submit');
+
+            /* Display success message inside primary action button container */
+            btn.innerHTML = '✓ Message sent!';
+            btn.style.background = '#22c55e';
+            btn.style.color = '#fff';
+            btn.disabled = true;
+
+            /* Reset button state to standard form metrics after a short timeout */
+            setTimeout(() => {
+                btn.innerHTML = 'Send message <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2 7.5h11M7.5 2l5.5 5.5-5.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+                btn.style.background = '';
+                btn.style.color = '';
+                btn.disabled = false;
+                this.reset();
+            }, 3000);
+        });
+    </script>
+
+</body>
+
+</html>
