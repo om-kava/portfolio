@@ -818,6 +818,19 @@
             color: #fff;
         }
 
+        /* Prevent download arrow from rotating on hover and translate it down instead */
+        .btn-secondary:hover .btn-arrow-down {
+            transform: rotate(0deg);
+        }
+
+        .btn-arrow-down svg {
+            transition: transform 0.3s var(--ease);
+        }
+
+        .btn-secondary:hover .btn-arrow-down svg {
+            transform: translateY(2.5px);
+        }
+
         /* ==========================================================================
            2.20 FLOATING GLASS BACKGROUND & AURA GLOW EFFECTS
            ========================================================================== */
@@ -3711,13 +3724,18 @@
                                     stroke-linecap="round" stroke-linejoin="round" />
                             </svg>
                         </a>
-                        <a href="resume.pdf" download="Om_Kava_Resume.pdf" class="btn-secondary" id="hero-cta-resume">
-                            Download CV
-                            <span class="btn-arrow" style="transform: rotate(90deg); display: inline-block;">↗</span>
-                        </a>
                         <a href="#contact" class="btn-secondary" id="hero-cta-contact">
                             Get in touch
                             <span class="btn-arrow">↗</span>
+                        </a>
+                        <a href="resume.pdf" download="Om_Kava_Resume.pdf" class="btn-secondary" id="hero-cta-resume">
+                            Download CV
+                            <span class="btn-arrow btn-arrow-down">
+                                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display: block;">
+                                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                                    <polyline points="19 12 12 19 5 12"></polyline>
+                                </svg>
+                            </span>
                         </a>
                     </div>
                 </div>
