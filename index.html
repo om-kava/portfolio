@@ -97,6 +97,45 @@
             --ease: cubic-bezier(0.16, 1, 0.3, 1);
             --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
             --transition: 0.7s var(--ease);
+            --nav-bg: rgba(12, 12, 14, 0.75);
+        }
+
+        /* --- 2.1.2.B Light Theme Variables --- */
+        body.light-theme {
+            --bg: #f5f4f0;           /* Soft warm off-white cream background */
+            --bg-alt: #eae8df;       /* Soft warm container background */
+            --surface: #ffffff;      /* Pure white card surface background */
+            --ink: #0c0c0e;          /* Default dark text color (high contrast) */
+            --ink-mid: #3c3c43;      /* Mid-tone label / secondary description */
+            --ink-muted: #6e6e76;    /* Muted text, disabled elements */
+            --border: rgba(0, 0, 0, 0.08); /* Universal transparent dark border */
+            --nav-bg: rgba(245, 244, 240, 0.75); /* Translucent navigation bar background */
+        }
+
+        /* Dim glow spotlight grids in light mode */
+        body.light-theme .global-backdrop {
+            --bg-glow: radial-gradient(circle, rgba(232, 49, 90, 0.06) 0%, rgba(244, 163, 64, 0.04) 50%, rgba(0, 0, 0, 0) 70%);
+        }
+        body.light-theme .global-backdrop.backdrop-about {
+            --bg-glow: radial-gradient(circle, rgba(244, 163, 64, 0.08) 0%, rgba(232, 49, 90, 0.03) 50%, rgba(0, 0, 0, 0) 70%);
+        }
+        body.light-theme .global-backdrop.backdrop-education {
+            --bg-glow: radial-gradient(circle, rgba(0, 188, 212, 0.08) 0%, rgba(232, 49, 90, 0.03) 50%, rgba(0, 0, 0, 0) 70%);
+        }
+        body.light-theme .global-backdrop.backdrop-experience {
+            --bg-glow: radial-gradient(circle, rgba(255, 56, 100, 0.07) 0%, rgba(0, 0, 0, 0) 65%);
+        }
+        body.light-theme .global-backdrop.backdrop-skills {
+            --bg-glow: radial-gradient(circle, rgba(255, 170, 64, 0.07) 0%, rgba(0, 0, 0, 0) 65%);
+        }
+        body.light-theme .global-backdrop.backdrop-projects {
+            --bg-glow: radial-gradient(circle, rgba(232, 49, 90, 0.06) 0%, rgba(0, 188, 212, 0.04) 50%, rgba(0, 0, 0, 0) 70%);
+        }
+        body.light-theme .global-backdrop.backdrop-certifications {
+            --bg-glow: radial-gradient(circle, rgba(0, 188, 212, 0.08) 0%, rgba(0, 0, 0, 0) 65%);
+        }
+        body.light-theme .global-backdrop.backdrop-contact {
+            --bg-glow: radial-gradient(circle, rgba(232, 49, 90, 0.07) 0%, rgba(255, 170, 64, 0.03) 50%, rgba(0, 0, 0, 0) 70%);
         }
 
         /* --- 2.1.3 Base HTML & Body Settings --- */
@@ -114,6 +153,7 @@
             color: var(--ink);
             line-height: 1.6;
             overflow-x: hidden;
+            transition: background 0.4s var(--ease), color 0.4s var(--ease), border-color 0.4s var(--ease);
         }
 
         /* ==========================================================================
@@ -314,13 +354,13 @@
 
         /* Nav container styles when scrolled down the page */
         #nav.scrolled .nav-inner {
-            background: rgba(12, 12, 14, 0.75);
+            background: var(--nav-bg);
             backdrop-filter: blur(20px) saturate(1.4);
             -webkit-backdrop-filter: blur(20px) saturate(1.4);
             border-color: var(--border);
+            padding: 10px 24px;
             border-radius: 100px;
-            padding: 12px 28px;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.15);
             max-width: 960px;
             margin: 0 auto;
         }
@@ -417,6 +457,39 @@
             border-color: var(--accent);
             color: var(--accent);
             box-shadow: 0 0 12px rgba(255, 56, 100, 0.15);
+        }
+
+        /* Circular theme toggle button styling */
+        .theme-toggle-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--ink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s var(--ease);
+            padding: 0;
+        }
+
+        .theme-toggle-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: rgba(255, 56, 100, 0.05);
+            transform: scale(1.05);
+            box-shadow: 0 0 12px rgba(255, 56, 100, 0.15);
+        }
+
+        .theme-icon {
+            stroke: currentColor;
+            transition: transform 0.4s var(--ease);
+        }
+
+        .theme-toggle-btn:hover .theme-icon {
+            transform: rotate(30deg);
         }
 
         /* Mobile nav menu toggle burger button wrapper */
@@ -2965,6 +3038,122 @@
         }
 
         /* ==========================================================================
+           2.22 CUSTOM ANIMATED SVG ICONS
+           ========================================================================== */
+
+        /* Core wrapper configurations for project SVG thumbnails */
+        .project-svg-wrap {
+            width: 72px;
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border);
+            margin-bottom: 8px;
+            transition: all 0.4s var(--ease);
+        }
+
+        .project-card:hover .project-svg-wrap {
+            background: rgba(255, 56, 100, 0.04);
+            border-color: rgba(255, 56, 100, 0.3);
+            box-shadow: 0 0 20px rgba(255, 56, 100, 0.1);
+        }
+
+        .svg-project-icon {
+            transition: all 0.4s var(--ease);
+            color: var(--ink-mid);
+        }
+
+        .project-card:hover .svg-project-icon {
+            color: var(--accent);
+            filter: drop-shadow(0 0 8px rgba(255, 56, 100, 0.45));
+        }
+
+        /* Movie Clapperboard Animation */
+        .clapper-svg .svg-path-hinge {
+            transform-origin: 4px 11px;
+            transition: transform 0.4s var(--ease);
+        }
+
+        .project-card:hover .clapper-svg .svg-path-hinge {
+            transform: rotate(-15deg) translate(-1px, -2px);
+        }
+
+        /* Traveling Globe Animation */
+        .globe-svg .svg-path-plane {
+            transform-origin: 12px 12px;
+            transition: transform 0.6s var(--ease);
+        }
+
+        .project-card:hover .globe-svg .svg-path-plane {
+            transform: translate(2px, -3px) rotate(15deg);
+        }
+
+        .project-card:hover .globe-svg .svg-path-globe-lines {
+            stroke-dasharray: 40;
+            stroke-dashoffset: 40;
+            animation: strokeDraw 1.2s var(--ease) forwards;
+        }
+
+        @keyframes strokeDraw {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        /* Skills SVG Icon Styles */
+        .skill-cat-icon-wrap {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            transition: transform 0.4s var(--ease);
+        }
+
+        .svg-skill-icon {
+            color: var(--accent);
+            transition: all 0.4s var(--ease);
+            filter: drop-shadow(0 0 4px rgba(255, 56, 100, 0.15));
+        }
+
+        .skill-cat-card:hover .svg-skill-icon {
+            filter: drop-shadow(0 0 8px rgba(255, 56, 100, 0.4));
+        }
+
+        .computer-svg .svg-path-screen {
+            transition: fill 0.3s;
+        }
+
+        .skill-cat-card:hover .computer-svg .svg-path-screen {
+            fill: rgba(255, 56, 100, 0.05);
+        }
+
+        /* Tools hammer rotation */
+        .tools-svg .svg-path-hammer {
+            transform-origin: 6px 18px;
+            transition: transform 0.5s var(--ease);
+        }
+
+        .skill-cat-card:hover .tools-svg .svg-path-hammer {
+            transform: rotate(-18deg);
+        }
+
+        /* Database cylinder pulse animation */
+        .database-svg .svg-path-cylinder {
+            transition: transform 0.4s var(--ease);
+        }
+
+        .skill-cat-card:hover .database-svg path:nth-of-type(1) {
+            transform: translateY(-2px);
+        }
+
+        .skill-cat-card:hover .database-svg path:nth-of-type(2) {
+            transform: translateY(2px);
+        }
+
+        /* ==========================================================================
            2.21 MEDIA QUERIES & RESPONSIVENESS
            ========================================================================== */
 
@@ -3348,6 +3537,7 @@
         <a href="#certifications" onclick="closeMobNav()">Certifications</a>
         <a href="#contact" onclick="closeMobNav()">Contact</a>
         <a href="resume.pdf" download="Om_Kava_Resume.pdf" class="mob-resume-btn" onclick="closeMobNav()" style="font-size: 1.5rem; color: var(--accent); border: 1px solid var(--accent); padding: 8px 24px; border-radius: 100px; margin-top: 12px; font-weight: 700; text-decoration: none;">Download CV</a>
+        <a href="#" id="theme-toggle-mob" class="mob-theme-btn" onclick="event.preventDefault(); toggleTheme();" style="font-size: 1.2rem; color: var(--ink-mid); border: 1px solid var(--border); padding: 8px 24px; border-radius: 100px; margin-top: 12px; font-weight: 600; text-decoration: none;">Theme: Dark</a>
     </div>
     <!-- END: Mobile Menu Overlay -->
 
@@ -3374,6 +3564,24 @@
 
                 <!-- Navbar Right-side Call To Action & Mobile Hamburger burger button -->
                 <div style="display:flex;align-items:center;gap:14px;">
+                    <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle visual theme">
+                        <!-- Sun Icon (shown in dark theme) -->
+                        <svg class="theme-icon sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                        <!-- Moon Icon (shown in light theme) -->
+                        <svg class="theme-icon moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </button>
                     <a href="resume.pdf" download="Om_Kava_Resume.pdf" class="nav-download-btn" id="nav-resume">Download CV</a>
                     <a href="#contact" class="nav-cta" id="nav-hire">Contact me</a>
                     <button class="nav-toggle" id="nav-toggle" aria-label="Open navigation">
@@ -3834,7 +4042,16 @@
                 <!-- Category Card: Languages & AI -->
                 <!-- START: Skill Card Programming -->
                 <div class="skill-cat-card reveal d1">
-                    <h3 class="skill-cat-title"><span>💻</span> Programming</h3>
+                    <h3 class="skill-cat-title">
+                        <span class="skill-cat-icon-wrap">
+                            <svg class="svg-skill-icon computer-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="3" width="20" height="14" rx="2" ry="2" class="svg-path-screen"></rect>
+                                <line x1="8" y1="21" x2="16" y2="21" class="svg-path-stand"></line>
+                                <line x1="12" y1="17" x2="12" y2="21" class="svg-path-stand"></line>
+                            </svg>
+                        </span>
+                        Programming
+                    </h3>
                     <div class="skill-list">
                         <div class="skill-item-tag"><span class="skill-dot"></span>Python</div>
                         <div class="skill-item-tag"><span class="skill-dot"></span>JavaScript</div>
@@ -3848,7 +4065,14 @@
                 <!-- Category Card: Tools & Platforms -->
                 <!-- START: Skill Card Tools & Platforms -->
                 <div class="skill-cat-card reveal d2">
-                    <h3 class="skill-cat-title"><span>🛠️</span> Tools &amp; Technologies</h3>
+                    <h3 class="skill-cat-title">
+                        <span class="skill-cat-icon-wrap">
+                            <svg class="svg-skill-icon tools-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" class="svg-path-hammer"></path>
+                            </svg>
+                        </span>
+                        Tools &amp; Technologies
+                    </h3>
                     <div class="skill-list">
                         <div class="skill-item-tag"><span class="skill-dot"></span>Git</div>
                         <div class="skill-item-tag"><span class="skill-dot"></span>GitHub</div>
@@ -3862,7 +4086,16 @@
                 <!-- Category Card: Databases & Systems -->
                 <!-- START: Skill Card Databases & Systems -->
                 <div class="skill-cat-card reveal d3">
-                    <h3 class="skill-cat-title"><span>💾</span> Backend &amp; Databases</h3>
+                    <h3 class="skill-cat-title">
+                        <span class="skill-cat-icon-wrap">
+                            <svg class="svg-skill-icon database-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <ellipse cx="12" cy="5" rx="9" ry="3" class="svg-path-cylinder"></ellipse>
+                                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" class="svg-path-cylinder"></path>
+                                <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3" class="svg-path-cylinder"></path>
+                            </svg>
+                        </span>
+                        Backend &amp; Databases
+                    </h3>
                     <div class="skill-list">
                         <div class="skill-item-tag"><span class="skill-dot"></span>Django</div>
                         <div class="skill-item-tag"><span class="skill-dot"></span>REST APIs</div>
@@ -3901,7 +4134,13 @@
                     <div class="project-thumb">
                         <div class="thumb-inner t-movie"
                             style="background: linear-gradient(135deg, #1f1f2e, #0f0f15); display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px; padding: 24px; color: #fff; width: 100%; height: 100%;">
-                            <div style="font-size: 3.5rem; filter: drop-shadow(0 0 12px rgba(255, 56, 100, 0.45));">🎬
+                            <div class="project-svg-wrap t-movie-wrap">
+                                <svg class="svg-project-icon clapper-svg" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M4 11h16v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8z" class="svg-path-base"></path>
+                                    <path d="M4 11V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4" class="svg-path-hinge"></path>
+                                    <path d="M9 5l3 6" class="svg-path-line"></path>
+                                    <path d="M14 5l3 6" class="svg-path-line"></path>
+                                </svg>
                             </div>
                             <div style="font-weight: 800; font-size: 1.5rem; letter-spacing: -0.02em; color: #fff;">
                                 Movie Review System</div>
@@ -3942,7 +4181,13 @@
                     <div class="project-thumb">
                         <div class="thumb-inner t-travel"
                             style="background: linear-gradient(135deg, #0e1e24, #1b2d35); display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px; padding: 24px; color: #fff; width: 100%; height: 100%;">
-                            <div style="font-size: 3.5rem; filter: drop-shadow(0 0 12px rgba(0, 188, 212, 0.45));">✈️
+                            <div class="project-svg-wrap t-travel-wrap">
+                                <svg class="svg-project-icon globe-svg" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10" class="svg-path-globe"></circle>
+                                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" class="svg-path-globe-lines"></path>
+                                    <path d="M2 12h20" class="svg-path-globe-lines"></path>
+                                    <path d="M20 7l-2.5 2-1-2-2 1.5 1.5 1-2.5 2h2.5l2.5-2z" class="svg-path-plane"></path>
+                                </svg>
                             </div>
                             <div style="font-weight: 800; font-size: 1.5rem; letter-spacing: -0.02em; color: #fff;">
                                 Tours &amp; Travels Portal</div>
@@ -4553,6 +4798,56 @@
                         btn.disabled = false;
                     }, 3000);
                 });
+        });
+
+        /* ==========================================================================
+           4.11 THEME TOGGLER ACTIONS
+           ========================================================================== */
+
+        /* Theme toggle handler function supporting both desktop & mobile actions */
+        function toggleTheme() {
+            document.body.classList.toggle('light-theme');
+            const isLight = document.body.classList.contains('light-theme');
+            localStorage.setItem('theme', isLight ? 'light' : 'dark');
+            
+            /* Update toggler display state elements */
+            updateThemeIcons(isLight);
+        }
+
+        /* Update active SVG icons and text metrics inside buttons */
+        function updateThemeIcons(isLight) {
+            const sunIcons = document.querySelectorAll('.sun-icon');
+            const moonIcons = document.querySelectorAll('.moon-icon');
+            const mobToggle = document.getElementById('theme-toggle-mob');
+
+            if (isLight) {
+                sunIcons.forEach(i => i.style.display = 'none');
+                moonIcons.forEach(i => i.style.display = 'block');
+                if (mobToggle) mobToggle.textContent = 'Theme: Light ☼';
+            } else {
+                sunIcons.forEach(i => i.style.display = 'block');
+                moonIcons.forEach(i => i.style.display = 'none');
+                if (mobToggle) mobToggle.textContent = 'Theme: Dark ☾';
+            }
+        }
+
+        /* Desktop theme toggle click listener */
+        const $desktopThemeBtn = document.getElementById('theme-toggle');
+        if ($desktopThemeBtn) {
+            $desktopThemeBtn.addEventListener('click', toggleTheme);
+        }
+
+        /* Synchronize active theme state on DOM completion */
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme');
+            const systemPrefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+            
+            if (savedTheme === 'light' || (!savedTheme && systemPrefersLight)) {
+                document.body.classList.add('light-theme');
+                updateThemeIcons(true);
+            } else {
+                updateThemeIcons(false);
+            }
         });
     </script>
 
